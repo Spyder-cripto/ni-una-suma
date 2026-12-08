@@ -45,7 +45,6 @@ h1 span{display:inline-block;white-space:pre}
 .bola.fija::after{content:"🔒";position:absolute;right:-6px;bottom:-6px;font-size:10px}
 .bola.sel{background:#fff;box-shadow:inset -3px -3px 0 #ffd0e4;outline:4px solid var(--c1)}
 .bola.cul{background:#ff7a9c;box-shadow:inset -3px -3px 0 #d6104f}
-.bola.sin{background:#c9c4dd;box-shadow:inset -3px -3px 0 #9a93b8}
 .bola.cae{animation:cae .25s steps(5)}
 @keyframes cae{from{transform:translateY(-26px)}}
 .bandeja{padding:10px 8px;display:flex;flex-wrap:wrap;gap:7px 6px;justify-content:center;--f:#fff;min-height:56px;margin:14px 4px;position:sticky;bottom:6px;max-height:132px;overflow-y:auto;z-index:5}
@@ -155,7 +154,7 @@ function pintar(){
  }
  const t=$("bandeja");t.innerHTML="";
  const p=pendientes();if(!p.includes(sel))sel=p[0]||0;
- p.forEach(n=>{const b=document.createElement("button");b.className="bola"+(n===sel?" sel":opciones(caja,N.k,n).length?"":" sin");b.textContent=n;b.onclick=()=>{sel=n;pistaEn=-1;culpables=[];sfx("subir");pintar();};t.append(b);});
+ p.forEach(n=>{const b=document.createElement("button");b.className="bola"+(n===sel?" sel":"");b.textContent=n;b.onclick=()=>{sel=n;pistaEn=-1;culpables=[];sfx("subir");pintar();};t.append(b);});
  if(!p.length)t.innerHTML="<b>¡Bandeja vacía!</b>";
  $("bDes").disabled=!hist.length;$("bRei").disabled=!caja.some((c,n)=>c>=0&&!esFija(n));$("bPis").disabled=$("bImp").disabled=!!(N.libre||fin);
 }
@@ -181,15 +180,6 @@ function sacar(n){
 function comprobar(){
  if(N.libre){const m=libreMax();if(m>leer("record",0))grabar("record",m);mensaje(`Llevas del 1 al <b>${m}</b>. Tu récord: <b>${leer("record",0)}</b>`,"bien");}
  else if(!pendientes().length){fin=true;ganar();return;}
- const p=pendientes(),m=(N.libre?p.slice(0,1):p).find(x=>!opciones(caja,N.k,x).length);
- if(m!==undefined)atasco(m);
-}
-function atasco(m){
- sel=m;
- const lineas=[];for(let c=0;c<N.k;c++){const s=choque(caja,c,m);lineas.push(`<span class="ec" style="color:${COFRES[c].osc}">${s[0]} + ${s[1]} = ${s[2]}</span>`);}
- mensaje(`El <b>${m}</b> ya no cabe en ningún cofre. Deshaz o saca alguna moneda.`,"mal");
- sfx("desastre");
- aviso("¡ATASCO!",`El ${m} no cabe en ningún cofre:${lineas.join("")}`,false,[["↶ Deshacer",deshacer],["Mirar",cerrarAviso]]);
 }
 function detener(){detenerFanfarria(.15);lluviaHasta=0;trozos.length=0;}
 function marcar(){hechos[N.id]=1;grabar("hechos",hechos);}
