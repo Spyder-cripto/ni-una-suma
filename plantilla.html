@@ -198,10 +198,6 @@ function sacar(n){
  if(esFija(n)){mensaje(`El ${n} está sellado con candado.`,"mal");sfx("no");return;}
  hist.push(caja.slice());caja[n]=-1;sel=n;culpables=culpables.filter(x=>x!==n);pistaEn=-1;fin=false;cerrarAviso();sfx("bajar");mensaje(`El ${n} vuelve a la bandeja.`);pintar();
 }
-function comprobar(){
- if(N.libre){const m=libreMax();if(m>leer("record",0))grabar("record",m);mensaje(`Llevas del 1 al <b>${m}</b>. Tu récord: <b>${leer("record",0)}</b>`,"bien");}
- else if(!pendientes().length){fin=true;ganar();return;}
-}
 function detener(){detenerFanfarria(.15);lluviaHasta=0;trozos.length=0;}
 function marcar(){hechos[N.id]=1;grabar("hechos",hechos);}
 function seguir(){const sig=NIV[NIV.indexOf(N)+1],b=[];if(sig)b.push([sig.libre?"Modo récord":"Siguiente",()=>empezar(sig)]);b.push(["Mirar",cerrarAviso]);return b;}
