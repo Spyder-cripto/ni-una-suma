@@ -450,13 +450,11 @@ function atasco(m){
  if(N.secreto)aviso("NADIE PUEDE",`El 5 no cabe en ningún cofre… ni con este reparto ni con ningún otro. No eres tú: es imposible.${lineas.join("")}`,false,[["Ir a Mercader",()=>empezar(NIV[1])],["Mirar",cerrarAviso]]);
  else aviso("¡ATASCO!",`El ${m} no cabe en ningún cofre:${lineas.join("")}`,false,botones);
 }
-let timerFiesta=null;
-function detener(){clearTimeout(timerFiesta);detenerFanfarria(.15);lluviaHasta=0;trozos.length=0;}
+function detener(){detenerFanfarria(.15);lluviaHasta=0;trozos.length=0;}
 function ganar(){
  if(!N.secreto){hechos[N.id]=1;grabar("hechos",hechos);}
  mensaje("¡Todas guardadas y ni una sola suma!","bien");
- const d=fanfarria("trompetas");papelillos(d?18:6);
- if(d)timerFiesta=setTimeout(()=>{const e=fanfarria("clasica");papelillos(12);timerFiesta=setTimeout(()=>{fanfarria("gaitas");papelillos(8);},e*1000);},d*1000);
+ fanfarria("trompetas");papelillos(8);
  const i=NIV.indexOf(N),sig=NIV[i+1];
  const b=[];
  if(N===NIV[0])b.push(["¿Y con el 5?",()=>empezar(CINCO)]);
