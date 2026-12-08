@@ -211,7 +211,6 @@ function aviso(titulo,texto,ok,botones){
 function deshacer(){if(!hist.length)return;caja=hist.pop();fin=false;culpables=[];pistaEn=-1;cerrarAviso();detener();sfx("bajar");sel=pendientes()[0]||0;mensaje("Deshecho.");pintar();}
 function pista(){
  if(N.libre||fin)return;culpables=[];
- if(sinSolucion()){mensaje("Aquí no hay pista: decide tú.");return;}
  /* la pista es igual haya solución o no: señala la moneda con menos sitios */
  const p=pendientes();if(!p.length)return;
  let m=p[0];p.forEach(x=>{if(opciones(caja,N.k,x).length<opciones(caja,N.k,m).length)m=x;});
