@@ -78,11 +78,12 @@ summary{font-weight:700;cursor:pointer;font-size:17px}
  <button class="px" id="bRei" style="--f:#fff">⟲ Vaciar</button>
  <button class="px" id="bPis" style="--f:#ffd400">💡 Pista</button>
  <button class="px" id="bImp" style="--f:#d9c2ff">🚫 Imposible</button>
+ <button class="px" id="bTer" style="--f:#c9f58b">🏁 Terminar</button>
  <button class="px" id="bSon" style="--f:#ffb3d9">🔊 Sonido</button>
 </div>
 <details class="px"><summary>Cómo se juega</summary>
 <p>Toca un cofre para guardar en él la moneda marcada. Puedes marcar antes cualquier otra moneda de la bandeja. Toca una moneda guardada para sacarla (las del candado no se mueven).</p>
-<p>Si el cofre no la admite, te enseña la suma que lo impide. Ganas cuando todas las monedas están guardadas. Si crees que un reto no tiene solución, contesta <b>Imposible</b>.</p>
+<p>No se corrige nada hasta que guardas la última moneda: si entonces hay alguna suma, las monedas mal puestas se ponen en rojo. En el modo Récord se corrige al pulsar <b>Terminar</b>. Si crees que un reto no tiene solución, contesta <b>Imposible</b>.</p>
 <p><b>Teclado:</b> 1 a 5 eligen cofre, Z deshace.</p>
 <p><b>De dónde sale:</b> son los números de Schur (Issai Schur, 1916). Idea tomada de un vídeo de Raíces Matemáticas.</p>
 </details>
@@ -154,28 +155,48 @@ function pintar(){
  }
  const t=$("bandeja");t.innerHTML="";
  const p=pendientes();if(!p.includes(sel))sel=p[0]||0;
- p.forEach(n=>{const b=document.createElement("button");b.className="bola"+(n===sel?" sel":"");b.textContent=n;b.onclick=()=>{sel=n;pistaEn=-1;culpables=[];sfx("subir");pintar();};t.append(b);});
+ p.forEach(n=>{const b=document.createElement("button");b.className="bola"+(n===sel?" sel":"");b.textContent=n;b.onclick=()=>{sel=n;pistaEn=-1;sfx("subir");pintar();};t.append(b);});
  if(!p.length)t.innerHTML="<b>¡Bandeja vacía!</b>";
- $("bDes").disabled=!hist.length;$("bRei").disabled=!caja.some((c,n)=>c>=0&&!esFija(n));$("bPis").disabled=$("bImp").disabled=!!(N.libre||fin);
+ $("bDes").disabled=!hist.length;$("bRei").disabled=!caja.some((c,n)=>c>=0&&!esFija(n));$("bPis").disabled=$("bImp").disabled=!!(N.libre||fin);$("bImp").hidden=!!N.libre;$("bTer").hidden=!N.libre;
+}
+/* las monedas que forman alguna suma dentro de su cofre */
+function malPuestas(){
+ const mal=new Set();
+ for(let c=0;c<N.k;c++){const l=contenido(c);for(const a of l)for(const b of l)if(a<=b&&a+b<=N.N&&caja[a+b]===c){mal.add(a);mal.add(b);mal.add(a+b);}}
+ return [...mal];
 }
 function poner(c){
  if(!sel||fin&&!N.libre)return;
- const n=sel,s=choque(caja,c,n);
- pistaEn=-1;recienPuesta=0;
- if(s){
-  culpables=[s[0],s[1],s[2]].filter(x=>x!==n);
-  mensaje(`El ${n} no cabe en ${COFRES[c].n}: <b>${s[0]} + ${s[1]} = ${s[2]}</b>`,"mal");
-  sfx("no");pintar();const el=$("cofres").children[c];el.classList.add("no");return;
- }
- culpables=[];hist.push(caja.slice());caja[n]=c;recienPuesta=n;sfx("moneda");
+ const n=sel;pistaEn=-1;
+ hist.push(caja.slice());caja[n]=c;recienPuesta=n;sfx("moneda");
+ culpables=culpables.filter(x=>x!==n);
  sel=pendientes()[0]||0;
  mensaje(`${n} guardado en ${COFRES[c].n}.`);
  comprobar();pintar();recienPuesta=0;
 }
+function fallo(mal){
+ culpables=mal;sfx("desastre");
+ mensaje("Las monedas en <b>rojo</b> están mal puestas. Tócalas para sacarlas.","mal");
+}
+/* solo se corrige al guardar la última moneda */
+function comprobar(){
+ if(N.libre){mensaje(`Llevas ${libreMax()} monedas seguidas. Pulsa <b>Terminar</b> para anotarlas.`);return;}
+ if(pendientes().length)return;
+ const mal=malPuestas();
+ if(mal.length){fallo(mal);return;}
+ fin=true;culpables=[];ganar();
+}
+function terminar(){
+ if(!N.libre)return;
+ const mal=malPuestas();pistaEn=-1;
+ if(mal.length)fallo(mal);
+ else{const m=libreMax();if(m>leer("record",0))grabar("record",m);culpables=[];sfx("pista");mensaje(`Del 1 al <b>${m}</b> sin ninguna suma. Tu récord: <b>${leer("record",0)}</b>`,"bien");}
+ pintar();
+}
 function sacar(n){
  if(fin&&!N.libre)return;
  if(esFija(n)){mensaje(`El ${n} está sellado con candado.`,"mal");sfx("no");return;}
- hist.push(caja.slice());caja[n]=-1;sel=n;culpables=[];pistaEn=-1;fin=false;cerrarAviso();sfx("bajar");mensaje(`El ${n} vuelve a la bandeja.`);pintar();
+ hist.push(caja.slice());caja[n]=-1;sel=n;culpables=culpables.filter(x=>x!==n);pistaEn=-1;fin=false;cerrarAviso();sfx("bajar");mensaje(`El ${n} vuelve a la bandeja.`);pintar();
 }
 function comprobar(){
  if(N.libre){const m=libreMax();if(m>leer("record",0))grabar("record",m);mensaje(`Llevas del 1 al <b>${m}</b>. Tu récord: <b>${leer("record",0)}</b>`,"bien");}
@@ -220,6 +241,7 @@ function imposible(){
  aviso("¡EXACTO!","No hay manera de hacerlo."+por,true,seguir());
 }
 $("bImp").onclick=imposible;
+$("bTer").onclick=terminar;
 $("bDes").onclick=deshacer;
 $("bRei").onclick=()=>{hist.push(caja.slice());caja=inicial();sel=1;fin=false;culpables=[];pistaEn=-1;cerrarAviso();detener();sfx("bajar");mensaje("Cofres vacíos. Con Deshacer vuelve todo.");pintar();};
 $("bPis").onclick=pista;
