@@ -76,13 +76,14 @@ summary{font-weight:700;cursor:pointer;font-size:17px}
  <button class="px" id="bDes" style="--f:#8cf0ff">↶ Deshacer</button>
  <button class="px" id="bRei" style="--f:#fff">⟲ Vaciar</button>
  <button class="px" id="bPis" style="--f:#ffd400">💡 Pista</button>
+ <button class="px" id="bImp" style="--f:#d9c2ff">🚫 Imposible</button>
  <button class="px" id="bSon" style="--f:#ffb3d9">🔊 Sonido</button>
 </div>
 <details class="px"><summary>Cómo se juega</summary>
 <p>Toca un cofre para guardar en él la moneda marcada. Puedes marcar antes cualquier otra moneda de la bandeja. Toca una moneda guardada para sacarla.</p>
-<p>Si el cofre no la admite, te enseña la suma que lo impide. Ganas cuando todas las monedas están guardadas.</p>
+<p>Si el cofre no la admite, te enseña la suma que lo impide. Ganas cuando todas las monedas están guardadas. Si crees que un reto no tiene solución, contesta <b>Imposible</b>.</p>
 <p><b>Teclado:</b> 1 a 5 eligen cofre, Z deshace.</p>
-<p><b>De dónde sale:</b> son los números de Schur (Issai Schur, 1916). Idea tomada del vídeo «El juego del 1 al 5 que nadie puede ganar», de Raíces Matemáticas.</p>
+<p><b>De dónde sale:</b> son los números de Schur (Issai Schur, 1916). Idea tomada de un vídeo de Raíces Matemáticas.</p>
 </details>
 </div>
 <script>
@@ -147,7 +148,7 @@ function pintar(){
  const p=pendientes();if(!p.includes(sel))sel=p[0]||0;
  p.forEach(n=>{const b=document.createElement("button");b.className="bola"+(n===sel?" sel":opciones(caja,N.k,n).length?"":" sin");b.textContent=n;b.onclick=()=>{sel=n;pistaEn=-1;culpables=[];sfx("subir");pintar();};t.append(b);});
  if(!p.length)t.innerHTML="<b>¡Bandeja vacía!</b>";
- $("bDes").disabled=!hist.length;$("bRei").disabled=!caja.some(c=>c>=0);$("bPis").disabled=!!(N.libre||fin);
+ $("bDes").disabled=!hist.length;$("bRei").disabled=!caja.some(c=>c>=0);$("bPis").disabled=$("bImp").disabled=!!(N.libre||fin);
 }
 function poner(c){
  if(!sel||fin&&!N.libre)return;
@@ -178,9 +179,7 @@ function atasco(m){
  const lineas=[];for(let c=0;c<N.k;c++){const s=choque(caja,c,m);lineas.push(`<span class="ec" style="color:${COFRES[c].osc}">${s[0]} + ${s[1]} = ${s[2]}</span>`);}
  mensaje(`El <b>${m}</b> ya no cabe en ningún cofre. Deshaz o saca alguna moneda.`,"mal");
  sfx("desastre");
- const botones=[["↶ Deshacer",deshacer],["Mirar",cerrarAviso]];
- if(N.secreto)aviso("NADIE PUEDE",`El 5 no cabe en ningún cofre… ni con este reparto ni con ningún otro. No eres tú: es imposible.${lineas.join("")}`,false,[["Ir a Mercader",()=>empezar(NIV[1])],["Mirar",cerrarAviso]]);
- else aviso("¡ATASCO!",`El ${m} no cabe en ningún cofre:${lineas.join("")}`,false,botones);
+ aviso("¡ATASCO!",`El ${m} no cabe en ningún cofre:${lineas.join("")}`,false,[["↶ Deshacer",deshacer],["Mirar",cerrarAviso]]);
 }
 function detener(){detenerFanfarria(.15);lluviaHasta=0;trozos.length=0;}
 function ganar(){
@@ -205,7 +204,7 @@ function aviso(titulo,texto,ok,botones){
 function deshacer(){if(!hist.length)return;caja=hist.pop();fin=false;culpables=[];pistaEn=-1;cerrarAviso();detener();sfx("bajar");sel=pendientes()[0]||0;mensaje("Deshecho.");pintar();}
 function pista(){
  if(N.libre||fin)return;culpables=[];
- if(N.secreto){mensaje("La pista es el título del vídeo…");return;}
+ if(sinSolucion()){mensaje("Aquí no hay pista: decide tú.");return;}
  const r=resolver(caja,N.k,N.N);
  if(r===null){pistaEn=-1;mensaje("Con lo que has guardado <b>ya no se puede terminar</b>. Deshaz.","mal");sfx("no");}
  else if(r===undefined){mensaje("Esta posición es demasiado enrevesada para dar pista. Saca algunas monedas.","mal");}
@@ -215,6 +214,18 @@ function pista(){
  }
  pintar();
 }
+const sinSolucion=()=>resolver(new Array(N.N+1).fill(-1),N.k,N.N)===null;
+function imposible(){
+ if(N.libre||fin)return;culpables=[];pistaEn=-1;cerrarAviso();detener();
+ if(!sinSolucion()){
+  mensaje("Sí se puede. Sigue intentándolo.","mal");sfx("desastre");pintar();
+  aviso("¡SÍ SE PUEDE!","Este reto tiene solución.",false,[["Seguir",cerrarAviso]]);return;
+ }
+ fin=true;pintar();mensaje("¡Exacto: es imposible!","bien");fanfarria("trompetas");papelillos(8);
+ const por=N.secreto?" Del 1 al 4 solo hay una forma de repartir, y en ella el 5 sale de las dos sumas: 1 + 4 y 2 + 3.":"";
+ aviso("¡EXACTO!","No hay manera de hacerlo."+por,true,[["Ir a Mercader",()=>empezar(NIV[1])],["Mirar",cerrarAviso]]);
+}
+$("bImp").onclick=imposible;
 $("bDes").onclick=deshacer;
 $("bRei").onclick=()=>{hist.push(caja.slice());caja=caja.map(()=>-1);sel=1;fin=false;culpables=[];pistaEn=-1;cerrarAviso();detener();sfx("bajar");mensaje("Cofres vacíos. Con Deshacer vuelve todo.");pintar();};
 $("bPis").onclick=pista;
