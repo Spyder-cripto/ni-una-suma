@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ni una suma</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Nunito:wght@600;800;900&display=swap">
+<style>
+:root{--ink:#1d1147;--c1:#ff3d81;--c2:#ffd400;--c3:#00d1b2;--c4:#3d7bff;--c5:#ff8a00}
+*{box-sizing:border-box}
+*{font-variant-ligatures:none!important}
+body{margin:0;min-height:100vh;color:var(--ink);font-family:'Nunito','Trebuchet MS',sans-serif;font-size:16px;
+ background:linear-gradient(135deg,#ff5fa2 0%,#ffb84d 28%,#fff06a 48%,#52e0b5 70%,#5aa0ff 100%);background-attachment:fixed}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.22;background-image:linear-gradient(#fff 2px,transparent 2px),linear-gradient(90deg,#fff 2px,transparent 2px);background-size:32px 32px}
+.w{position:relative;max-width:900px;margin:0 auto;padding:10px 12px 40px}
+button{font-family:'Nunito','Trebuchet MS',monospace;font-weight:700;color:var(--ink);cursor:pointer}
+.px{background:var(--f,#fff);box-shadow:0 -4px 0 0 var(--ink),0 4px 0 0 var(--ink),-4px 0 0 0 var(--ink),4px 0 0 0 var(--ink);margin:4px}
+h1{font-family:'Press Start 2P',monospace;font-size:clamp(22px,6.4vw,46px);line-height:1.25;margin:6px 0 10px;text-align:center;-webkit-text-stroke:6px var(--ink);paint-order:stroke fill}
+h1 span{display:inline-block;white-space:pre}
+.marco{padding:0}
+#cv{display:block;width:100%;height:auto;image-rendering:pixelated}
+.regla{text-align:center;font-weight:700;font-size:14px;margin:12px auto;padding:6px 8px;--f:#fff7c2;max-width:640px}
+.niv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 8px;margin:10px auto;max-width:640px}
+.niv button{border:0;padding:7px 10px;font-size:14px;line-height:1.15}
+.niv button small{display:block;font-size:12px;font-weight:600}
+.niv button.act{--f:#1d1147;color:#fff}
+.niv button.act small{color:var(--c2)}
+.msg{min-height:48px;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:700;font-size:17px;padding:6px 12px;margin:12px 4px}
+.msg.mal{--f:#ffd1dc}.msg.bien{--f:#c9f58b}
+#cofres{display:grid;grid-template-columns:repeat(var(--k),minmax(0,1fr));gap:12px;margin:10px auto;align-items:stretch}
+.cofre{border:0;padding:0;display:flex;flex-direction:column;background:var(--osc);min-width:0;margin:4px;cursor:pointer;
+ box-shadow:0 -4px 0 0 var(--ink),0 4px 0 0 var(--ink),-4px 0 0 0 var(--ink),4px 0 0 0 var(--ink)}
+.cofre canvas{width:100%;max-width:104px;margin:0 auto;height:auto;image-rendering:pixelated;display:block}
+.cofre .dentro{flex:1;min-height:84px;display:flex;flex-wrap:wrap;align-content:flex-start;justify-content:center;gap:4px;padding:8px 3px;
+ background:repeating-linear-gradient(0deg,transparent 0 22px,rgba(0,0,0,.12) 22px 24px)}
+.cofre .nom{display:block;background:var(--col);color:var(--ink);font-size:clamp(11px,2.6vw,15px);padding:4px 0;border-top:4px solid var(--ink);text-align:center;font-weight:700;overflow:hidden}
+.cofre.no{animation:tiembla .4s steps(8)}
+.cofre.si{outline:5px dashed #fff;outline-offset:6px;animation:parpa .6s steps(2) infinite}
+@keyframes tiembla{20%{transform:translateX(-7px)}40%{transform:translateX(7px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
+@keyframes parpa{50%{outline-color:var(--ink)}}
+.bola{font-family:'Nunito',sans-serif;font-weight:900;width:34px;height:34px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:16px;line-height:1;
+ background:#ffd400;border:3px solid var(--ink);color:var(--ink);flex:none;padding:0;box-shadow:inset 3px 3px 0 #fff3a0,inset -3px -3px 0 #e39a00;user-select:none}
+.bola.sel{background:#fff;box-shadow:inset -3px -3px 0 #ffd0e4;outline:4px solid var(--c1)}
+.bola.cul{background:#ff7a9c;box-shadow:inset -3px -3px 0 #d6104f}
+.bola.sin{background:#c9c4dd;box-shadow:inset -3px -3px 0 #9a93b8}
+.bola.cae{animation:cae .25s steps(5)}
+@keyframes cae{from{transform:translateY(-26px)}}
+.bandeja{padding:10px 8px;display:flex;flex-wrap:wrap;gap:7px 6px;justify-content:center;--f:#fff;min-height:56px;margin:14px 4px;position:sticky;bottom:6px;max-height:132px;overflow-y:auto;z-index:5}
+#cofres.muchos .bola{width:26px;height:26px;font-size:12px;border-width:2px}
+.bt{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:14px 0}
+.bt button{border:0;padding:9px 14px;font-size:16px}
+.bt button:disabled{opacity:.4;cursor:not-allowed}
+details{max-width:640px;margin:14px auto;padding:8px 14px;--f:#e9ffe0}
+summary{font-weight:700;cursor:pointer;font-size:17px}
+.aviso{position:fixed;left:50%;top:18%;transform:translateX(-50%);z-index:50;padding:18px 20px 16px;text-align:center;width:min(90vw,430px)}
+.aviso b{display:block;font-family:'Press Start 2P',monospace;font-size:clamp(13px,3.6vw,18px);line-height:1.5;color:#d6104f}
+.aviso.ok b{color:#067a5b}
+.aviso p{margin:10px 0;font-size:17px;font-weight:600}
+.aviso .ec{font-family:'Press Start 2P',monospace;font-size:13px;line-height:2;display:block}
+.aviso .bt{margin:12px 0 0}
+.solo-lectores{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (max-width:520px){.bola{width:28px;height:28px;font-size:13px;border-width:2px}.cofre .dentro{padding:6px 1px;gap:3px}#cofres{gap:10px}#cofres.muchos{gap:8px}#cofres.muchos .bola{width:24px;height:24px;font-size:11px}#cofres.muchos .cofre{margin:3px 2px}#cofres.muchos .nom{font-size:9px}#cofres.muchos .dentro{padding:5px 0;gap:2px}.niv button{font-size:13px;padding:6px 8px}}
+</style>
+</head>
+<body>
+<div class="w">
+<h1 id="titulo" aria-label="Ni una suma"></h1>
+<div class="marco px"><canvas id="cv" width="480" height="150" aria-label="Un mago junto a su castillo"></canvas></div>
+<p class="regla px">En un mismo cofre no puede haber <b>dos números y también su suma</b>.<br>Un número se suma también consigo mismo: 1 + 1 = 2.</p>
+<div class="niv" id="niv"></div>
+<div class="msg px" id="msg" role="status" aria-live="polite"></div>
+<div id="cofres"></div>
+<div class="bandeja px" id="bandeja" aria-label="Monedas por guardar"></div>
+<div class="bt" id="bt">
+ <button class="px" id="bDes" style="--f:#8cf0ff">↶ Deshacer</button>
+ <button class="px" id="bRei" style="--f:#fff">⟲ Vaciar</button>
+ <button class="px" id="bPis" style="--f:#ffd400">💡 Pista</button>
+ <button class="px" id="bSon" style="--f:#ffb3d9">🔊 Sonido</button>
+</div>
+<details class="px"><summary>Cómo se juega</summary>
+<p>Toca un cofre para guardar en él la moneda marcada. Puedes marcar antes cualquier otra moneda de la bandeja. Toca una moneda guardada para sacarla.</p>
+<p>Si el cofre no la admite, te enseña la suma que lo impide. Ganas cuando todas las monedas están guardadas.</p>
+<p><b>Teclado:</b> 1 a 5 eligen cofre, Z deshace.</p>
+<p><b>De dónde sale:</b> son los números de Schur (Issai Schur, 1916). Idea tomada del vídeo «El juego del 1 al 5 que nadie puede ganar», de Raíces Matemáticas.</p>
+</details>
+</div>
+<script>
+/*LOGICA*/
+const RAP=/rapido/.test(location.search);
+const $=id=>document.getElementById(id);
+/*FIESTA*/
+const COFRES=[
+ {n:"Rubí",col:"#ff5c6c",osc:"#8e1f3c",luz:"#ffb0b8"},
+ {n:"Zafiro",col:"#4d9dff",osc:"#1c3f94",luz:"#b5dcff"},
+ {n:"Esmeralda",col:"#3fd07a",osc:"#0f6b4a",luz:"#b8f7cc"},
+ {n:"Ámbar",col:"#ffa53d",osc:"#94500d",luz:"#ffdca0"},
+ {n:"Amatista",col:"#b57bff",osc:"#4f2a94",luz:"#e0c8ff"}];
+const NIV=[
+ {id:"a",t:"Aprendiz",k:2,N:4,f:"#c9f58b"},
+ {id:"m",t:"Mercader",k:3,N:9,f:"#8cf0ff"},
+ {id:"ma",t:"Maestro",k:3,N:13,f:"#ffe45e"},
+ {id:"g",t:"Archimago",k:4,N:30,f:"#ffc27a"},
+ {id:"l",t:"Leyenda",k:4,N:44,f:"#ffb3d9"},
+ {id:"r",t:"Récord",k:5,N:160,f:"#d9c2ff",libre:true}];
+const CINCO={id:"q",t:"El quinto",k:2,N:5,f:"#fff",secreto:true};
+
+function leer(k,d){try{const v=localStorage.getItem("ni-una-suma:"+k);return v===null?d:JSON.parse(v)}catch(e){return d}}
+function grabar(k,v){try{localStorage.setItem("ni-una-suma:"+k,JSON.stringify(v))}catch(e){}}
+const hechos=leer("hechos",{});
+
+let N, caja, hist, sel, fin, culpables=[], pistaEn=-1, recienPuesta=0;
+const libreMax=()=>{let n=1;while(caja[n]>=0&&n<N.N)n++;return caja[n]>=0?N.N:n-1;};
+const pendientes=()=>{const l=[];let tope=N.N;if(N.libre){let m=0;for(let i=1;i<=N.N;i++)if(caja[i]>=0)m=i;tope=Math.min(N.N,Math.max(m,libreMax()+1));}for(let i=1;i<=tope;i++)if(caja[i]<0)l.push(i);return l;};
+const contenido=c=>{const l=[];for(let i=1;i<=N.N;i++)if(caja[i]===c)l.push(i);return l;};
+
+function mensaje(t,tipo){const m=$("msg");m.innerHTML="<span>"+t+"</span>";m.className="msg px"+(tipo?" "+tipo:"");}
+
+function empezar(n){
+ N=n;caja=new Array(N.N+1).fill(-1);hist=[];sel=1;fin=false;culpables=[];pistaEn=-1;recienPuesta=0;
+ if(N.libre){const g=leer("partida",null);if(Array.isArray(g)&&g.length===caja.length){caja=g;sel=0;}}
+ cerrarAviso();detener();
+ const s=N.libre?`Guarda 1, 2, 3… en 5 cofres, sin saltarte ninguna. ¿Hasta dónde llegas?${leer("record",0)?" Tu récord: <b>"+leer("record",0)+"</b>":""}`
+  :N.secreto?"Los mismos 2 cofres, ahora con el <b>5</b>. ¿Te atreves?":`Guarda las monedas del <b>1 al ${N.N}</b> en ${N.k} cofres.`;
+ mensaje(s);pintar();
+}
+function pintarNiveles(){
+ const d=$("niv");d.innerHTML="";
+ NIV.forEach(n=>{const b=document.createElement("button");b.className="px"+(n===N||(N===CINCO&&n===NIV[0])?" act":"");b.style.setProperty("--f",n===N?"#1d1147":n.f);
+  b.innerHTML=`${hechos[n.id]?"⭐ ":""}${n.t}<small>${n.libre?"5 cofres · ∞":n.k+" cofres · 1–"+n.N}</small>`;b.onclick=()=>empezar(n);d.append(b);});
+}
+function bola(n,cls){const b=document.createElement("span");b.className="bola"+(cls?" "+cls:"");b.textContent=n;return b;}
+function pintar(){
+ pintarNiveles();if(N.libre)grabar("partida",caja);
+ const g=$("cofres");g.innerHTML="";g.className=N.k>3?"muchos":"";g.style.setProperty("--k",N.k);g.style.maxWidth=(N.k*170)+"px";
+ for(let c=0;c<N.k;c++){
+  const C=COFRES[c],d=document.createElement("div");d.className="cofre"+(pistaEn===c?" si":"");d.setAttribute("role","button");d.tabIndex=0;d.setAttribute("aria-label","Cofre "+C.n);d.dataset.c=c;
+  d.style.setProperty("--col",C.col);d.style.setProperty("--osc",C.osc);
+  d.append(tapa(c));
+  const in_=document.createElement("div");in_.className="dentro";
+  contenido(c).forEach(n=>{const b=bola(n,(culpables.includes(n)?"cul":"")+(n===recienPuesta?" cae":""));b.setAttribute("role","button");b.setAttribute("aria-label","Sacar el "+n);b.onclick=e=>{e.stopPropagation();sacar(n);};in_.append(b);});
+  const nom=document.createElement("span");nom.className="nom";nom.textContent=C.n;d.append(in_,nom);
+  d.onclick=()=>poner(c);d.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();poner(c);}};
+  g.append(d);
+ }
+ const t=$("bandeja");t.innerHTML="";
+ const p=pendientes();if(!p.includes(sel))sel=p[0]||0;
+ p.forEach(n=>{const b=document.createElement("button");b.className="bola"+(n===sel?" sel":opciones(caja,N.k,n).length?"":" sin");b.textContent=n;b.onclick=()=>{sel=n;pistaEn=-1;culpables=[];sfx("subir");pintar();};t.append(b);});
+ if(!p.length)t.innerHTML="<b>¡Bandeja vacía!</b>";
+ $("bDes").disabled=!hist.length;$("bRei").disabled=!caja.some(c=>c>=0);$("bPis").disabled=!!(N.libre||fin);
+}
+function poner(c){
+ if(!sel||fin&&!N.libre)return;
+ const n=sel,s=choque(caja,c,n);
+ pistaEn=-1;recienPuesta=0;
+ if(s){
+  culpables=[s[0],s[1],s[2]].filter(x=>x!==n);
+  mensaje(`El ${n} no cabe en ${COFRES[c].n}: <b>${s[0]} + ${s[1]} = ${s[2]}</b>`,"mal");
+  sfx("no");pintar();const el=$("cofres").children[c];el.classList.add("no");return;
+ }
+ culpables=[];hist.push(caja.slice());caja[n]=c;recienPuesta=n;sfx("moneda");
+ sel=pendientes()[0]||0;
+ mensaje(`${n} guardado en ${COFRES[c].n}.`);
+ comprobar();pintar();recienPuesta=0;
+}
+function sacar(n){
+ if(fin&&!N.libre)return;
+ hist.push(caja.slice());caja[n]=-1;sel=n;culpables=[];pistaEn=-1;fin=false;cerrarAviso();sfx("bajar");mensaje(`El ${n} vuelve a la bandeja.`);pintar();
+}
+function comprobar(){
+ if(N.libre){const m=libreMax();if(m>leer("record",0))grabar("record",m);mensaje(`Llevas del 1 al <b>${m}</b>. Tu récord: <b>${leer("record",0)}</b>`,"bien");}
+ else if(!pendientes().length){fin=true;ganar();return;}
+ const p=pendientes(),m=(N.libre?p.slice(0,1):p).find(x=>!opciones(caja,N.k,x).length);
+ if(m!==undefined)atasco(m);
+}
+function atasco(m){
+ sel=m;
+ const lineas=[];for(let c=0;c<N.k;c++){const s=choque(caja,c,m);lineas.push(`<span class="ec" style="color:${COFRES[c].osc}">${s[0]} + ${s[1]} = ${s[2]}</span>`);}
+ mensaje(`El <b>${m}</b> ya no cabe en ningún cofre. Deshaz o saca alguna moneda.`,"mal");
+ sfx("desastre");
+ const botones=[["↶ Deshacer",deshacer],["Mirar",cerrarAviso]];
+ if(N.secreto)aviso("NADIE PUEDE",`El 5 no cabe en ningún cofre… ni con este reparto ni con ningún otro. No eres tú: es imposible.${lineas.join("")}`,false,[["Ir a Mercader",()=>empezar(NIV[1])],["Mirar",cerrarAviso]]);
+ else aviso("¡ATASCO!",`El ${m} no cabe en ningún cofre:${lineas.join("")}`,false,botones);
+}
+let timerFiesta=null;
+function detener(){clearTimeout(timerFiesta);detenerFanfarria(.15);lluviaHasta=0;trozos.length=0;}
+function ganar(){
+ if(!N.secreto){hechos[N.id]=1;grabar("hechos",hechos);}
+ mensaje("¡Todas guardadas y ni una sola suma!","bien");
+ const d=fanfarria("trompetas");papelillos(d?18:6);
+ if(d)timerFiesta=setTimeout(()=>{const e=fanfarria("clasica");papelillos(12);timerFiesta=setTimeout(()=>{fanfarria("gaitas");papelillos(8);},e*1000);},d*1000);
+ const i=NIV.indexOf(N),sig=NIV[i+1];
+ const b=[];
+ if(N===NIV[0])b.push(["¿Y con el 5?",()=>empezar(CINCO)]);
+ if(sig)b.push([sig.libre?"Modo récord":"Siguiente",()=>empezar(sig)]);
+ b.push(["Mirar",cerrarAviso]);
+ aviso("¡CONSEGUIDO!",`Del 1 al ${N.N} en ${N.k} cofres.`,true,b);
+}
+let elAviso=null;
+function cerrarAviso(){if(elAviso){elAviso.remove();elAviso=null;}}
+function aviso(titulo,texto,ok,botones){
+ cerrarAviso();const d=document.createElement("div");d.className="aviso px"+(ok?" ok":"");d.setAttribute("role","dialog");
+ d.innerHTML=`<b>${titulo}</b><p>${texto}</p><div class="bt"></div>`;
+ botones.forEach(([t,f],i)=>{const b=document.createElement("button");b.className="px";b.style.setProperty("--f",i?"#fff":"#ffd400");b.textContent=t;b.onclick=()=>{cerrarAviso();detener();f();};d.lastChild.append(b);});
+ document.body.append(d);elAviso=d;
+}
+function deshacer(){if(!hist.length)return;caja=hist.pop();fin=false;culpables=[];pistaEn=-1;cerrarAviso();detener();sfx("bajar");sel=pendientes()[0]||0;mensaje("Deshecho.");pintar();}
+function pista(){
+ if(N.libre||fin)return;culpables=[];
+ if(N.secreto){mensaje("La pista es el título del vídeo…");return;}
+ const r=resolver(caja,N.k,N.N);
+ if(r===null){pistaEn=-1;mensaje("Con lo que has guardado <b>ya no se puede terminar</b>. Deshaz.","mal");sfx("no");}
+ else if(r===undefined){mensaje("Esta posición es demasiado enrevesada para dar pista. Saca algunas monedas.","mal");}
+ else{
+  const p=pendientes();let m=p[0];p.forEach(x=>{if(opciones(caja,N.k,x).length<opciones(caja,N.k,m).length)m=x;});
+  sel=m;pistaEn=r[m];sfx("pista");mensaje(`Guarda el <b>${m}</b> en <b>${COFRES[r[m]].n}</b>.`,"bien");
+ }
+ pintar();
+}
+$("bDes").onclick=deshacer;
+$("bRei").onclick=()=>{hist.push(caja.slice());caja=caja.map(()=>-1);sel=1;fin=false;culpables=[];pistaEn=-1;cerrarAviso();detener();sfx("bajar");mensaje("Cofres vacíos. Con Deshacer vuelve todo.");pintar();};
+$("bPis").onclick=pista;
+const bSon=$("bSon"),rotulo=()=>bSon.textContent=AUD.mudo?"🔇 Silencio":"🔊 Sonido";
+bSon.onclick=()=>{AUD.mudo=!AUD.mudo;try{localStorage.setItem("ni-una-suma:mudo",AUD.mudo?"1":"0")}catch(e){}if(AUD.mudo)detener();rotulo();};rotulo();
+document.addEventListener("keydown",e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;const k=+e.key;if(k>=1&&k<=N.k)poner(k-1);else if(e.key==="z"||e.key==="Z"||e.key==="Backspace")deshacer();});
+"NI UNA SUMA".split("").forEach((l,i)=>{const s=document.createElement("span");s.textContent=l;s.style.color=["#ff3d81","#ffd400","#00d1b2","#3d7bff","#ff8a00","#9b5cff"][i%6];$("titulo").append(s);});
+
+/*ARTE*/
+empezar(NIV[0]);
+</script>
+</body>
+</html>

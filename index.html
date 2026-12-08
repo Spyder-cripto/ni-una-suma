@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ni una suma</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Nunito:wght@600;800;900&display=swap">
+<style>
+:root{--ink:#1d1147;--c1:#ff3d81;--c2:#ffd400;--c3:#00d1b2;--c4:#3d7bff;--c5:#ff8a00}
+*{box-sizing:border-box}
+*{font-variant-ligatures:none!important}
+body{margin:0;min-height:100vh;color:var(--ink);font-family:'Nunito','Trebuchet MS',sans-serif;font-size:16px;
+ background:linear-gradient(135deg,#ff5fa2 0%,#ffb84d 28%,#fff06a 48%,#52e0b5 70%,#5aa0ff 100%);background-attachment:fixed}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.22;background-image:linear-gradient(#fff 2px,transparent 2px),linear-gradient(90deg,#fff 2px,transparent 2px);background-size:32px 32px}
+.w{position:relative;max-width:900px;margin:0 auto;padding:10px 12px 40px}
+button{font-family:'Nunito','Trebuchet MS',monospace;font-weight:700;color:var(--ink);cursor:pointer}
+.px{background:var(--f,#fff);box-shadow:0 -4px 0 0 var(--ink),0 4px 0 0 var(--ink),-4px 0 0 0 var(--ink),4px 0 0 0 var(--ink);margin:4px}
+h1{font-family:'Press Start 2P',monospace;font-size:clamp(22px,6.4vw,46px);line-height:1.25;margin:6px 0 10px;text-align:center;-webkit-text-stroke:6px var(--ink);paint-order:stroke fill}
+h1 span{display:inline-block;white-space:pre}
+.marco{padding:0}
+#cv{display:block;width:100%;height:auto;image-rendering:pixelated}
+.regla{text-align:center;font-weight:700;font-size:14px;margin:12px auto;padding:6px 8px;--f:#fff7c2;max-width:640px}
+.niv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 8px;margin:10px auto;max-width:640px}
+.niv button{border:0;padding:7px 10px;font-size:14px;line-height:1.15}
+.niv button small{display:block;font-size:12px;font-weight:600}
+.niv button.act{--f:#1d1147;color:#fff}
+.niv button.act small{color:var(--c2)}
+.msg{min-height:48px;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:700;font-size:17px;padding:6px 12px;margin:12px 4px}
+.msg.mal{--f:#ffd1dc}.msg.bien{--f:#c9f58b}
+#cofres{display:grid;grid-template-columns:repeat(var(--k),minmax(0,1fr));gap:12px;margin:10px auto;align-items:stretch}
+.cofre{border:0;padding:0;display:flex;flex-direction:column;background:var(--osc);min-width:0;margin:4px;cursor:pointer;
+ box-shadow:0 -4px 0 0 var(--ink),0 4px 0 0 var(--ink),-4px 0 0 0 var(--ink),4px 0 0 0 var(--ink)}
+.cofre canvas{width:100%;max-width:104px;margin:0 auto;height:auto;image-rendering:pixelated;display:block}
+.cofre .dentro{flex:1;min-height:84px;display:flex;flex-wrap:wrap;align-content:flex-start;justify-content:center;gap:4px;padding:8px 3px;
+ background:repeating-linear-gradient(0deg,transparent 0 22px,rgba(0,0,0,.12) 22px 24px)}
+.cofre .nom{display:block;background:var(--col);color:var(--ink);font-size:clamp(11px,2.6vw,15px);padding:4px 0;border-top:4px solid var(--ink);text-align:center;font-weight:700;overflow:hidden}
+.cofre.no{animation:tiembla .4s steps(8)}
+.cofre.si{outline:5px dashed #fff;outline-offset:6px;animation:parpa .6s steps(2) infinite}
+@keyframes tiembla{20%{transform:translateX(-7px)}40%{transform:translateX(7px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
+@keyframes parpa{50%{outline-color:var(--ink)}}
+.bola{font-family:'Nunito',sans-serif;font-weight:900;width:34px;height:34px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:16px;line-height:1;
+ background:#ffd400;border:3px solid var(--ink);color:var(--ink);flex:none;padding:0;box-shadow:inset 3px 3px 0 #fff3a0,inset -3px -3px 0 #e39a00;user-select:none}
+.bola.sel{background:#fff;box-shadow:inset -3px -3px 0 #ffd0e4;outline:4px solid var(--c1)}
+.bola.cul{background:#ff7a9c;box-shadow:inset -3px -3px 0 #d6104f}
+.bola.sin{background:#c9c4dd;box-shadow:inset -3px -3px 0 #9a93b8}
+.bola.cae{animation:cae .25s steps(5)}
+@keyframes cae{from{transform:translateY(-26px)}}
+.bandeja{padding:10px 8px;display:flex;flex-wrap:wrap;gap:7px 6px;justify-content:center;--f:#fff;min-height:56px;margin:14px 4px;position:sticky;bottom:6px;max-height:132px;overflow-y:auto;z-index:5}
+#cofres.muchos .bola{width:26px;height:26px;font-size:12px;border-width:2px}
+.bt{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:14px 0}
+.bt button{border:0;padding:9px 14px;font-size:16px}
+.bt button:disabled{opacity:.4;cursor:not-allowed}
+details{max-width:640px;margin:14px auto;padding:8px 14px;--f:#e9ffe0}
+summary{font-weight:700;cursor:pointer;font-size:17px}
+.aviso{position:fixed;left:50%;top:18%;transform:translateX(-50%);z-index:50;padding:18px 20px 16px;text-align:center;width:min(90vw,430px)}
+.aviso b{display:block;font-family:'Press Start 2P',monospace;font-size:clamp(13px,3.6vw,18px);line-height:1.5;color:#d6104f}
+.aviso.ok b{color:#067a5b}
+.aviso p{margin:10px 0;font-size:17px;font-weight:600}
+.aviso .ec{font-family:'Press Start 2P',monospace;font-size:13px;line-height:2;display:block}
+.aviso .bt{margin:12px 0 0}
+.solo-lectores{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (max-width:520px){.bola{width:28px;height:28px;font-size:13px;border-width:2px}.cofre .dentro{padding:6px 1px;gap:3px}#cofres{gap:10px}#cofres.muchos{gap:8px}#cofres.muchos .bola{width:24px;height:24px;font-size:11px}#cofres.muchos .cofre{margin:3px 2px}#cofres.muchos .nom{font-size:9px}#cofres.muchos .dentro{padding:5px 0;gap:2px}.niv button{font-size:13px;padding:6px 8px}}
+</style>
+</head>
+<body>
+<div class="w">
+<h1 id="titulo" aria-label="Ni una suma"></h1>
+<div class="marco px"><canvas id="cv" width="480" height="150" aria-label="Un mago junto a su castillo"></canvas></div>
+<p class="regla px">En un mismo cofre no puede haber <b>dos números y también su suma</b>.<br>Un número se suma también consigo mismo: 1 + 1 = 2.</p>
+<div class="niv" id="niv"></div>
+<div class="msg px" id="msg" role="status" aria-live="polite"></div>
+<div id="cofres"></div>
+<div class="bandeja px" id="bandeja" aria-label="Monedas por guardar"></div>
+<div class="bt" id="bt">
+ <button class="px" id="bDes" style="--f:#8cf0ff">↶ Deshacer</button>
+ <button class="px" id="bRei" style="--f:#fff">⟲ Vaciar</button>
+ <button class="px" id="bPis" style="--f:#ffd400">💡 Pista</button>
+ <button class="px" id="bSon" style="--f:#ffb3d9">🔊 Sonido</button>
+</div>
+<details class="px"><summary>Cómo se juega</summary>
+<p>Toca un cofre para guardar en él la moneda marcada. Puedes marcar antes cualquier otra moneda de la bandeja. Toca una moneda guardada para sacarla.</p>
+<p>Si el cofre no la admite, te enseña la suma que lo impide. Ganas cuando todas las monedas están guardadas.</p>
+<p><b>Teclado:</b> 1 a 5 eligen cofre, Z deshace.</p>
+<p><b>De dónde sale:</b> son los números de Schur (Issai Schur, 1916). Idea tomada del vídeo «El juego del 1 al 5 que nadie puede ganar», de Raíces Matemáticas.</p>
+</details>
+</div>
+<script>
+/* Regla: en un cofre no puede haber a, b y a+b (a puede ser igual a b).
+   caja[n] = cofre del número n, o -1 si no está guardado. */
+function choque(caja,c,n){
+ const T=caja.length-1,hay=x=>x>0&&x<=T&&(x===n||caja[x]===c);
+ for(let a=1;a<n;a++){const b=n-a;if(a<=b&&caja[a]===c&&caja[b]===c)return [a,b,n];}
+ for(let a=1;a<=T;a++)if(hay(a)&&hay(a+n))return [Math.min(a,n),Math.max(a,n),a+n];
+ return null;
+}
+function opciones(caja,k,n){const l=[];for(let c=0;c<k;c++)if(!choque(caja,c,n))l.push(c);return l;}
+/* Completa el reparto de 1..N desde lo ya guardado.
+   Devuelve el reparto, null si es imposible o undefined si se agota el presupuesto. */
+function resolver(caja,k,N,presupuesto){
+ const col=caja.slice(0,N+1),todo=(1<<k)-1,dom=new Array(N+1).fill(todo);
+ let nodos=presupuesto||3e6,agotado=false;
+ const miembros=Array.from({length:k},()=>[]);
+ function meter(n,c,d){
+  col[n]=c;miembros[c].push(n);const bit=~(1<<c);
+  const veta=m=>{if(m>0&&m<=N&&col[m]<0&&(d[m]&(1<<c))){d[m]&=bit;if(!d[m])return false;}return true;};
+  if(n%2===0&&!veta(n/2))return false;
+  for(const a of miembros[c])if(!veta(n+a)||!veta(Math.abs(n-a)))return false;
+  return true;
+ }
+ for(let n=1;n<=N;n++)if(col[n]>=0){const c=col[n];if(!meter(n,c,dom))return null;}
+ function bits(x){let s=0;while(x){x&=x-1;s++;}return s;}
+ function bajar(d){
+  let mejor=0,mb=99;
+  for(let n=1;n<=N;n++)if(col[n]<0){const b=bits(d[n]);if(b<mb){mb=b;mejor=n;if(b<2)break;}}
+  if(!mejor)return true;
+  if(--nodos<0){agotado=true;return false;}
+  let vacio=false;
+  for(let c=0;c<k;c++){
+   if(!(d[mejor]&(1<<c)))continue;
+   if(!miembros[c].length){if(vacio)continue;vacio=true;}   /* los cofres vacíos son intercambiables */
+   const d2=d.slice();
+   if(meter(mejor,c,d2)&&bajar(d2))return true;
+   col[mejor]=-1;miembros[c].pop();
+   if(agotado)return false;
+  }
+  return false;
+ }
+ return bajar(dom)?col:agotado?undefined:null;
+}
+if(typeof module!=="undefined")module.exports={choque,opciones,resolver};
+
+const RAP=/rapido/.test(location.search);
+const $=id=>document.getElementById(id);
+const papel=document.createElement("canvas");papel.id="papel";papel.style.cssText="position:fixed;left:0;top:0;width:100vw;height:100vh;pointer-events:none;z-index:40";
+document.body.append(papel);const pg2=papel.getContext("2d");
+function medirPapel(){papel.width=Math.max(1,window.innerWidth);papel.height=Math.max(1,window.innerHeight);}
+medirPapel();window.addEventListener("resize",medirPapel);
+const trozos=[];let lluviaHasta=0,bucle=false;
+const COL_P=["#ff3d81","#ffd400","#00d1b2","#3d7bff","#ff8a00","#9b5cff","#7be04a","#ff5252","#ffffff","#4dd2ff"];
+function trozo(x,y,vx,vy,serp){
+ const c=COL_P[Math.floor(Math.random()*COL_P.length)];
+ trozos.push({x,y,vx,vy,col:c,ph:Math.random()*6.28,vph:.12+Math.random()*.22,s:serp?3:5+Math.floor(Math.random()*5),l:serp?26+Math.random()*34:6+Math.floor(Math.random()*7),rot:Math.random()*6.28,vrot:(Math.random()-.5)*.25,serp,sw:Math.random()*6.28});
+}
+function salva(k){
+ const iw=window.innerWidth,ih=window.innerHeight;
+ for(let i=0;i<Math.round(130*k);i++){trozo(0,ih,3+Math.random()*10,-(10+Math.random()*13),Math.random()<.18);trozo(iw,ih,-(3+Math.random()*10),-(10+Math.random()*13),Math.random()<.18);}
+ for(let i=0;i<Math.round(60*k);i++)trozo(iw/2,ih*.9,(Math.random()-.5)*9,-(12+Math.random()*11),Math.random()<.2);
+ if(!bucle){bucle=true;requestAnimationFrame(cuadroPapel);}
+}
+function papelillos(seg){
+ if(RAP){seg=0.2;}
+ lluviaHasta=performance.now()+seg*1000;
+ const iw=window.innerWidth,ih=window.innerHeight;
+ salva(1);
+ if(!bucle){bucle=true;requestAnimationFrame(cuadroPapel);}
+}
+function cuadroPapel(){
+ const iw=papel.width,ih=papel.height,ahora=performance.now();
+ pg2.clearRect(0,0,iw,ih);
+ // lluvia continua mientras dure la fanfarria
+ if(ahora<lluviaHasta){const resto=(lluviaHasta-ahora)/1000,n=trozos.length>1400?0:(resto>3?3:1);for(let i=0;i<n;i++)trozo(Math.random()*iw,-12,(Math.random()-.5)*1.4,1+Math.random()*1.6,Math.random()<.16);}
+ for(let i=trozos.length-1;i>=0;i--){
+  const t=trozos[i];
+  t.vy+=.22;t.vx*=.985;if(t.vy>3.2+(t.serp?.4:0))t.vy*=.93;           // caída lenta, aleteo
+  t.sw+=.05;t.x+=t.vx+Math.sin(t.sw)*.9;t.y+=t.vy;t.ph+=t.vph;t.rot+=t.vrot;
+  if(t.y>ih+40||t.x<-60||t.x>iw+60){trozos.splice(i,1);continue;}
+  pg2.save();pg2.translate(Math.round(t.x),Math.round(t.y));pg2.rotate(t.rot);
+  const w=Math.max(1,Math.round(Math.abs(Math.cos(t.ph))*t.s));
+  pg2.fillStyle=t.col;pg2.fillRect(-Math.floor(w/2),0,w,Math.round(t.l));
+  if(t.serp){pg2.fillStyle="rgba(255,255,255,.35)";pg2.fillRect(-Math.floor(w/2),0,1,Math.round(t.l));}
+  pg2.restore();
+ }
+ if(trozos.length>0||ahora<lluviaHasta)requestAnimationFrame(cuadroPapel);else{bucle=false;pg2.clearRect(0,0,iw,ih);}
+}
+function confeti(){papelillos(28);}
+/* ============================================================
+   SONIDO (WebAudio sintetizado: fanfarria larguísima y efectos)
+   ============================================================ */
+const AUD={ctx:null,master:null,salida:null,ruido:null,fan:null,mudo:false};
+try{AUD.mudo=localStorage.getItem("ni-una-suma:mudo")==="1";AUD.estilo=localStorage.getItem("ni-una-suma:fanfarria")||"trompetas";}catch(e){}
+AUD.estilo=AUD.estilo||"trompetas";
+function audio(){
+ if(AUD.ctx)return AUD.ctx;
+ const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;
+ try{
+  const ctx=new C();AUD.ctx=ctx;AUD.master=ctx.createGain();AUD.master.gain.value=.42;
+  const comp=ctx.createDynamicsCompressor();AUD.master.connect(comp);comp.connect(ctx.destination);AUD.salida=AUD.master;
+  const len=ctx.sampleRate*2,b=ctx.createBuffer(1,len,ctx.sampleRate),d=b.getChannelData(0);for(let i=0;i<len;i++)d[i]=Math.random()*2-1;AUD.ruido=b;
+  return ctx;
+ }catch(e){AUD.ctx=null;return null;}
+}
+const mf=m=>440*Math.pow(2,(m-69)/12);
+function voz(t0,m,dur,o){
+ const ctx=AUD.ctx;o=o||{};
+ const g=ctx.createGain(),f=ctx.createBiquadFilter();f.type="lowpass";
+ const A=o.ataque||.03,vol=o.vol||.2,rel=o.rel||.12;
+ g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(vol,t0+A);g.gain.setValueAtTime(vol*(o.sost||.85),t0+Math.max(A,dur-.06));g.gain.linearRampToValueAtTime(0,t0+dur+rel);
+ const br=o.brillo||3400;f.frequency.setValueAtTime(br*.3,t0);f.frequency.linearRampToValueAtTime(br,t0+A+.07);
+ g.connect(f);f.connect(AUD.salida);
+ const tipos=o.tipos||["sawtooth","sawtooth"],dets=o.dets||[-7,7];
+ tipos.forEach((tp,i)=>{const os=ctx.createOscillator();os.type=tp;os.frequency.value=mf(m);os.detune.value=dets[i]||0;os.connect(g);os.start(t0);os.stop(t0+dur+rel+.05);});
+}
+function bombo(t0,v){const ctx=AUD.ctx,o=ctx.createOscillator(),g=ctx.createGain();o.frequency.setValueAtTime(170,t0);o.frequency.exponentialRampToValueAtTime(44,t0+.15);g.gain.setValueAtTime(v||.9,t0);g.gain.exponentialRampToValueAtTime(.001,t0+.32);o.connect(g);g.connect(AUD.salida);o.start(t0);o.stop(t0+.35);}
+function timbal(t0,m,v){const ctx=AUD.ctx,o=ctx.createOscillator(),g=ctx.createGain();o.type="triangle";o.frequency.setValueAtTime(mf(m)*1.6,t0);o.frequency.exponentialRampToValueAtTime(mf(m),t0+.12);g.gain.setValueAtTime(v||.55,t0);g.gain.exponentialRampToValueAtTime(.001,t0+.45);o.connect(g);g.connect(AUD.salida);o.start(t0);o.stop(t0+.5);}
+function golpe(t0,dur,fq,vol,tipo){const ctx=AUD.ctx,s=ctx.createBufferSource();s.buffer=AUD.ruido;const f=ctx.createBiquadFilter();f.type=tipo||"highpass";f.frequency.value=fq;const g=ctx.createGain();g.gain.setValueAtTime(vol,t0);g.gain.exponentialRampToValueAtTime(.001,t0+dur);s.connect(f);f.connect(g);g.connect(AUD.salida);s.start(t0);s.stop(t0+dur+.05);}
+const redoble=(t,v)=>golpe(t,.14,2200,v||.35,"bandpass");
+const platillo=(t,v)=>golpe(t,1.9,5500,v||.4,"highpass");
+function detenerFanfarria(seg){
+ if(AUD.timers){AUD.timers.forEach(clearTimeout);AUD.timers=null;}
+ if(!AUD.fan||!AUD.ctx)return;const f=AUD.fan;AUD.fan=null;
+ try{f.gain.cancelScheduledValues(AUD.ctx.currentTime);f.gain.setValueAtTime(f.gain.value,AUD.ctx.currentTime);f.gain.linearRampToValueAtTime(0,AUD.ctx.currentTime+(seg||.5));}catch(e){}
+ lluviaHasta=0;
+}
+/* ---------- fanfarrias: preparación común, eco de sala, trompeta y gaita ---------- */
+function prepararFan(sepre){
+ const ctx=audio();if(!ctx||AUD.mudo)return null;
+ try{ctx.resume();}catch(e){}
+ detenerFanfarria(.05);
+ const fan=ctx.createGain();fan.gain.value=1;fan.connect(AUD.master);AUD.fan=fan;AUD.salida=fan;
+ return {ctx,fan,t0:ctx.currentTime+(sepre||.06)};
+}
+function reverb(ctx,fan,mezcla){
+ const len=Math.floor(ctx.sampleRate*1.0),b=ctx.createBuffer(2,len,ctx.sampleRate);
+ for(let c=0;c<2;c++){const d=b.getChannelData(c);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,2.4);}
+ const conv=ctx.createConvolver();conv.buffer=b;const wet=ctx.createGain();wet.gain.value=mezcla;const mix=ctx.createGain();
+ mix.connect(fan);mix.connect(conv);conv.connect(wet);wet.connect(fan);return mix;
+}
+function trompeta(t0,m,dur,vol,vib){
+ const ctx=AUD.ctx,g=ctx.createGain(),f=ctx.createBiquadFilter();f.type="lowpass";f.Q.value=1.5;
+ const v=vol||.18;
+ g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(v,t0+.018);g.gain.setValueAtTime(v*.9,t0+Math.max(.03,dur-.05));g.gain.linearRampToValueAtTime(0,t0+dur+.09);
+ // el «blat» metálico: el filtro se abre de golpe y se cierra un poco
+ f.frequency.setValueAtTime(600,t0);f.frequency.exponentialRampToValueAtTime(5600,t0+.03);f.frequency.exponentialRampToValueAtTime(3200,t0+.16);
+ g.connect(f);f.connect(AUD.salida);
+ [-4,4].forEach(d=>{
+  const o=ctx.createOscillator();o.type="sawtooth";o.frequency.value=mf(m);o.detune.value=d;
+  if(vib&&dur>.5){const lfo=ctx.createOscillator(),lg=ctx.createGain();lfo.frequency.value=5.6;lg.gain.value=10;lfo.connect(lg);lg.connect(o.detune);lfo.start(t0+.25);lfo.stop(t0+dur+.1);}
+  o.connect(g);o.start(t0);o.stop(t0+dur+.12);
+ });
+}
+function caramillo(t0,m,dur,vol){
+ const ctx=AUD.ctx,f=ctx.createBiquadFilter();f.type="lowpass";f.frequency.value=2600;f.Q.value=2.5;
+ const pk=ctx.createBiquadFilter();pk.type="peaking";pk.frequency.value=1350;pk.gain.value=10;pk.Q.value=1.4;
+ const g=ctx.createGain(),v=vol||.14;
+ g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(v,t0+.008);g.gain.setValueAtTime(v,t0+Math.max(.01,dur-.02));g.gain.linearRampToValueAtTime(0,t0+dur+.015);
+ g.connect(pk);pk.connect(f);f.connect(AUD.salida);
+ [["sawtooth",0],["square",3]].forEach(([tp,det])=>{const o=ctx.createOscillator();o.type=tp;o.frequency.value=mf(m+.35);o.detune.value=det;o.connect(g);o.start(t0);o.stop(t0+dur+.03);});
+}
+function dron(t0,dur,m,vol){
+ const ctx=AUD.ctx,f=ctx.createBiquadFilter();f.type="lowpass";f.frequency.value=750;f.Q.value=3;const g=ctx.createGain();
+ g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(vol,t0+.15);g.gain.setValueAtTime(vol,t0+dur);g.gain.linearRampToValueAtTime(0,t0+dur+.35);
+ g.connect(f);f.connect(AUD.salida);
+ [-5,5].forEach(d=>{const o=ctx.createOscillator();o.type="sawtooth";o.frequency.value=mf(m+.35);o.detune.value=d;o.connect(g);o.start(t0);o.stop(t0+dur+.4);});
+}
+/* --- estilo A: trompetas heráldicas (3 trompetas en acorde, eco de sala) --- */
+function fanfarriaTrompetas(){
+ const p=prepararFan(.06);if(!p)return 0;const {ctx,fan,t0}=p;
+ AUD.salida=reverb(ctx,fan,.3);
+ const B=.3,T=b=>t0+b*B;
+ const tr=(b,acorde,d,v)=>acorde.forEach((m,i)=>trompeta(T(b),m,d*B,(v||.15)*(i?0.72:1),true));
+ const C1=[72,67,64],C2=[79,76,72],G1=[74,71,67],G2=[79,74,71];
+ // primera llamada: ta-ta-ta-TAAA
+ tr(0,C1,.32);tr(.5,C1,.32);tr(1,C1,.32);tr(1.5,C2,1.4,.17);
+ // segunda llamada, un grado más arriba
+ tr(3.2,G1,.32);tr(3.7,G1,.32);tr(4.2,G1,.32);tr(4.7,G2,1.4,.17);
+ // carrera ascendente
+ [[6.5,79],[6.85,81],[7.2,83],[7.55,84]].forEach(n=>{trompeta(T(n[0]),n[1],.3*B,.17,false);trompeta(T(n[0]),n[1]-12,.3*B,.12,false);});
+ // acorde final
+ [84,79,76,72,67].forEach((m,i)=>trompeta(T(8.2),m,3.6*B,.19-i*.015,true));
+ voz(T(8.2),36,3.6*B,{tipos:["square","triangle"],dets:[0,0],vol:.17,brillo:700,ataque:.015,sost:.7});voz(T(8.2),48,3.6*B,{tipos:["square"],dets:[0],vol:.12,brillo:900,ataque:.015});
+ for(let b=0;b<7;b+=1.5)bombo(T(b),.6);
+ for(let k=0;k<8;k++)redoble(T(6.5+k*.15),.14+k*.04);
+ bombo(T(8.2),1);timbal(T(8.2),40,.6);timbal(T(8.7),43,.5);platillo(T(8.2),.5);platillo(T(8.22),.35);
+ AUD.salida=AUD.master;
+ AUD.timers=[];if(!RAP)AUD.timers.push(setTimeout(()=>salva(.9),8.2*B*1000));
+ return 11.8*B+.9;
+}
+/* --- estilo B: gaitas (caramillo con adornos, roncones y redoble de banda) --- */
+function fanfarriaGaitas(){
+ const p=prepararFan(.14);if(!p)return 0;const {ctx,fan,t0}=p;
+ AUD.salida=reverb(ctx,fan,.14);
+ const B=.3,T=b=>t0+b*B,fin=12;
+ // roncones (drones): un bajo y dos tenores en La
+ dron(T(0),fin*B,45,.1);dron(T(0),fin*B,57,.085);dron(T(0),fin*B,57,.07);
+ const mel=[[0,69,.7],[.75,73,.25],[1,76,1],[2.5,81,.7],[3.25,79,.25],[3.5,78,.5],[4,76,.5],[4.5,74,.5],[5,73,.5],[5.5,71,.5],[6,69,.7],[6.75,73,.25],[7,76,.7],[7.75,81,.25],[8,83,.5],[8.5,81,3.5]];
+ mel.forEach((n,i)=>{
+  if(i%3===0)caramillo(T(n[0])-.055,n[1]+14<93?n[1]+14:93,.04,.12);          // nota de adorno (gracenote)
+  caramillo(T(n[0]),n[1],n[2]*B,.15);
+ });
+ // banda de gaitas: redoble de redoble, bombo y platillo final
+ for(let k=0;k<10;k++)redoble(t0+k*.06,.12+k*.03);
+ [0,2,4,6,8].forEach(b=>bombo(T(b),.8));
+ [1,3,5,7].forEach(b=>redoble(T(b),.3));
+ for(let k=0;k<7;k++)redoble(T(8+k*.07/B),.15+k*.04);
+ bombo(T(8.5),1);platillo(T(8.5),.45);
+ AUD.salida=AUD.master;
+ AUD.timers=[];if(!RAP)AUD.timers.push(setTimeout(()=>salva(.9),8.5*B*1000));
+ return fin*B+.8;
+}
+/* --- estilo C: la clásica (trompetas y arpa) --- */
+function fanfarriaClasica(){
+ const p=prepararFan(.05);if(!p)return 0;const {ctx,fan,t0}=p;
+ const B=.3,T=b=>t0+b*B;
+ const trom=(b,m,d,v,sub)=>{voz(T(b),m,d*B,{vol:v||.17,brillo:3800});voz(T(b),m-(sub===undefined?4:sub),d*B,{vol:(v||.17)*.65,brillo:3000});};
+ const corno=(b,m,d,v)=>voz(T(b),m-12,d*B,{vol:v||.14,brillo:1800,tipos:["sawtooth","square"],dets:[0,5]});
+ const bajo=(b,m,d)=>voz(T(b),m,d*B,{tipos:["square","triangle"],dets:[0,0],vol:.17,brillo:700,ataque:.015,sost:.7});
+ trom(0,67,.3);trom(.33,67,.3);trom(.66,67,.3);trom(1,72,1,.18);trom(2,76,1,.18);trom(3,79,1.4,.19);
+ [[4.6,72],[5,76],[5.4,79],[5.8,84]].forEach(n=>trom(n[0],n[1],.38,.19,3));
+ [[6.3,83],[6.7,84]].forEach(n=>trom(n[0],n[1],.38,.2,3));
+ bajo(0,36,3);bajo(3,43,1.3);bajo(4.6,48,1.8);
+ for(let b=0;b<4;b++)bombo(T(b),.8);
+ for(let k=0;k<9;k++)redoble(T(4+k*.3),.15+k*.04);
+ [72,76,79,84].forEach((m,i)=>trom(7.6,m,5.4,.21-i*.02,0));
+ corno(7.6,84,5.4,.16);bajo(7.6,36,5.4);bajo(7.6,48,5.4);
+ bombo(T(7.6),1);timbal(T(7.6),40,.6);timbal(T(8.1),43,.5);
+ platillo(T(7.6),.5);platillo(T(7.62),.35);
+ [88,91,93,96,100,103].forEach((m,i)=>voz(T(8+i*.35),m,.3*B,{tipos:["triangle"],dets:[0],vol:.08,brillo:6000,ataque:.005,rel:.3}));
+ AUD.salida=AUD.master;
+ AUD.timers=[];if(!RAP)AUD.timers.push(setTimeout(()=>salva(.9),7.6*B*1000));
+ return 13*B+.9;
+}
+const ESTILOS=[["trompetas","trompetas"],["gaitas","gaitas"],["clasica","clásica"]];
+function fanfarria(est){
+ est=est||AUD.estilo||"trompetas";
+ return est==="gaitas"?fanfarriaGaitas():est==="clasica"?fanfarriaClasica():fanfarriaTrompetas();
+}
+function trombonTriste(t0){
+ const ctx=AUD.ctx;
+ // notas: Si♭3, La3, La♭3 y un Sol3 largo que baja con vibrato
+ const notas=[[0,58,.38],[.46,57,.38],[.92,56,.38],[1.38,55,1.5]];
+ notas.forEach((n,i)=>{
+  const t=t0+n[0],dur=n[2],ultima=i===notas.length-1;
+  const g=ctx.createGain(),f=ctx.createBiquadFilter();f.type="lowpass";f.Q.value=5;
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.3,t+.04);g.gain.setValueAtTime(.26,t+dur*.75);g.gain.linearRampToValueAtTime(0,t+dur+.06);
+  // efecto «wah» de la sordina: el filtro se abre y se cierra en cada nota
+  f.frequency.setValueAtTime(260,t);f.frequency.linearRampToValueAtTime(1500,t+dur*.38);f.frequency.linearRampToValueAtTime(420,t+dur);
+  g.connect(f);f.connect(AUD.salida);
+  [["sawtooth",-6],["square",6]].forEach(([tp,det])=>{
+   const o=ctx.createOscillator();o.type=tp;o.frequency.setValueAtTime(mf(n[1]),t);
+   if(ultima){o.frequency.setValueAtTime(mf(n[1]),t+.35);o.frequency.exponentialRampToValueAtTime(mf(n[1]-2.2),t+dur);
+    const lfo=ctx.createOscillator(),lg=ctx.createGain();lfo.frequency.value=5.5;lg.gain.value=28;lfo.connect(lg);lg.connect(o.detune);lfo.start(t+.3);lfo.stop(t+dur+.1);}
+   else o.frequency.exponentialRampToValueAtTime(mf(n[1]-.35),t+dur);
+   o.detune.value=det;o.connect(g);o.start(t);o.stop(t+dur+.1);
+  });
+ });
+}
+/* efectos cortos */
+function sfx(tipo){
+ if(AUD.mudo)return;const ctx=audio();if(!ctx)return;try{ctx.resume();}catch(e){}
+ const t=ctx.currentTime+.01;AUD.salida=AUD.master;
+ const n=(d,m,dur,v)=>voz(t+d,m,dur,{tipos:["triangle"],dets:[0],vol:v||.15,brillo:5000,ataque:.005});
+ if(tipo==="moneda"){n(0,83,.06);n(.06,88,.16);}
+ else if(tipo==="subir"){n(0,79,.07,.1);}
+ else if(tipo==="bajar"){n(0,81,.08);n(.07,74,.1);}
+ else if(tipo==="no"){voz(t,43,.18,{tipos:["square","sawtooth"],vol:.16,brillo:900});}
+ else if(tipo==="pista"){n(0,84,.07);n(.08,88,.07);n(.16,91,.14);}
+ else if(tipo==="desastre"){golpe(t,.12,900,.4,"bandpass");bombo(t,.8);trombonTriste(t+.4);}
+}
+
+const COFRES=[
+ {n:"Rubí",col:"#ff5c6c",osc:"#8e1f3c",luz:"#ffb0b8"},
+ {n:"Zafiro",col:"#4d9dff",osc:"#1c3f94",luz:"#b5dcff"},
+ {n:"Esmeralda",col:"#3fd07a",osc:"#0f6b4a",luz:"#b8f7cc"},
+ {n:"Ámbar",col:"#ffa53d",osc:"#94500d",luz:"#ffdca0"},
+ {n:"Amatista",col:"#b57bff",osc:"#4f2a94",luz:"#e0c8ff"}];
+const NIV=[
+ {id:"a",t:"Aprendiz",k:2,N:4,f:"#c9f58b"},
+ {id:"m",t:"Mercader",k:3,N:9,f:"#8cf0ff"},
+ {id:"ma",t:"Maestro",k:3,N:13,f:"#ffe45e"},
+ {id:"g",t:"Archimago",k:4,N:30,f:"#ffc27a"},
+ {id:"l",t:"Leyenda",k:4,N:44,f:"#ffb3d9"},
+ {id:"r",t:"Récord",k:5,N:160,f:"#d9c2ff",libre:true}];
+const CINCO={id:"q",t:"El quinto",k:2,N:5,f:"#fff",secreto:true};
+
+function leer(k,d){try{const v=localStorage.getItem("ni-una-suma:"+k);return v===null?d:JSON.parse(v)}catch(e){return d}}
+function grabar(k,v){try{localStorage.setItem("ni-una-suma:"+k,JSON.stringify(v))}catch(e){}}
+const hechos=leer("hechos",{});
+
+let N, caja, hist, sel, fin, culpables=[], pistaEn=-1, recienPuesta=0;
+const libreMax=()=>{let n=1;while(caja[n]>=0&&n<N.N)n++;return caja[n]>=0?N.N:n-1;};
+const pendientes=()=>{const l=[];let tope=N.N;if(N.libre){let m=0;for(let i=1;i<=N.N;i++)if(caja[i]>=0)m=i;tope=Math.min(N.N,Math.max(m,libreMax()+1));}for(let i=1;i<=tope;i++)if(caja[i]<0)l.push(i);return l;};
+const contenido=c=>{const l=[];for(let i=1;i<=N.N;i++)if(caja[i]===c)l.push(i);return l;};
+
+function mensaje(t,tipo){const m=$("msg");m.innerHTML="<span>"+t+"</span>";m.className="msg px"+(tipo?" "+tipo:"");}
+
+function empezar(n){
+ N=n;caja=new Array(N.N+1).fill(-1);hist=[];sel=1;fin=false;culpables=[];pistaEn=-1;recienPuesta=0;
+ if(N.libre){const g=leer("partida",null);if(Array.isArray(g)&&g.length===caja.length){caja=g;sel=0;}}
+ cerrarAviso();detener();
+ const s=N.libre?`Guarda 1, 2, 3… en 5 cofres, sin saltarte ninguna. ¿Hasta dónde llegas?${leer("record",0)?" Tu récord: <b>"+leer("record",0)+"</b>":""}`
+  :N.secreto?"Los mismos 2 cofres, ahora con el <b>5</b>. ¿Te atreves?":`Guarda las monedas del <b>1 al ${N.N}</b> en ${N.k} cofres.`;
+ mensaje(s);pintar();
+}
+function pintarNiveles(){
+ const d=$("niv");d.innerHTML="";
+ NIV.forEach(n=>{const b=document.createElement("button");b.className="px"+(n===N||(N===CINCO&&n===NIV[0])?" act":"");b.style.setProperty("--f",n===N?"#1d1147":n.f);
+  b.innerHTML=`${hechos[n.id]?"⭐ ":""}${n.t}<small>${n.libre?"5 cofres · ∞":n.k+" cofres · 1–"+n.N}</small>`;b.onclick=()=>empezar(n);d.append(b);});
+}
+function bola(n,cls){const b=document.createElement("span");b.className="bola"+(cls?" "+cls:"");b.textContent=n;return b;}
+function pintar(){
+ pintarNiveles();if(N.libre)grabar("partida",caja);
+ const g=$("cofres");g.innerHTML="";g.className=N.k>3?"muchos":"";g.style.setProperty("--k",N.k);g.style.maxWidth=(N.k*170)+"px";
+ for(let c=0;c<N.k;c++){
+  const C=COFRES[c],d=document.createElement("div");d.className="cofre"+(pistaEn===c?" si":"");d.setAttribute("role","button");d.tabIndex=0;d.setAttribute("aria-label","Cofre "+C.n);d.dataset.c=c;
+  d.style.setProperty("--col",C.col);d.style.setProperty("--osc",C.osc);
+  d.append(tapa(c));
+  const in_=document.createElement("div");in_.className="dentro";
+  contenido(c).forEach(n=>{const b=bola(n,(culpables.includes(n)?"cul":"")+(n===recienPuesta?" cae":""));b.setAttribute("role","button");b.setAttribute("aria-label","Sacar el "+n);b.onclick=e=>{e.stopPropagation();sacar(n);};in_.append(b);});
+  const nom=document.createElement("span");nom.className="nom";nom.textContent=C.n;d.append(in_,nom);
+  d.onclick=()=>poner(c);d.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();poner(c);}};
+  g.append(d);
+ }
+ const t=$("bandeja");t.innerHTML="";
+ const p=pendientes();if(!p.includes(sel))sel=p[0]||0;
+ p.forEach(n=>{const b=document.createElement("button");b.className="bola"+(n===sel?" sel":opciones(caja,N.k,n).length?"":" sin");b.textContent=n;b.onclick=()=>{sel=n;pistaEn=-1;culpables=[];sfx("subir");pintar();};t.append(b);});
+ if(!p.length)t.innerHTML="<b>¡Bandeja vacía!</b>";
+ $("bDes").disabled=!hist.length;$("bRei").disabled=!caja.some(c=>c>=0);$("bPis").disabled=!!(N.libre||fin);
+}
+function poner(c){
+ if(!sel||fin&&!N.libre)return;
+ const n=sel,s=choque(caja,c,n);
+ pistaEn=-1;recienPuesta=0;
+ if(s){
+  culpables=[s[0],s[1],s[2]].filter(x=>x!==n);
+  mensaje(`El ${n} no cabe en ${COFRES[c].n}: <b>${s[0]} + ${s[1]} = ${s[2]}</b>`,"mal");
+  sfx("no");pintar();const el=$("cofres").children[c];el.classList.add("no");return;
+ }
+ culpables=[];hist.push(caja.slice());caja[n]=c;recienPuesta=n;sfx("moneda");
+ sel=pendientes()[0]||0;
+ mensaje(`${n} guardado en ${COFRES[c].n}.`);
+ comprobar();pintar();recienPuesta=0;
+}
+function sacar(n){
+ if(fin&&!N.libre)return;
+ hist.push(caja.slice());caja[n]=-1;sel=n;culpables=[];pistaEn=-1;fin=false;cerrarAviso();sfx("bajar");mensaje(`El ${n} vuelve a la bandeja.`);pintar();
+}
+function comprobar(){
+ if(N.libre){const m=libreMax();if(m>leer("record",0))grabar("record",m);mensaje(`Llevas del 1 al <b>${m}</b>. Tu récord: <b>${leer("record",0)}</b>`,"bien");}
+ else if(!pendientes().length){fin=true;ganar();return;}
+ const p=pendientes(),m=(N.libre?p.slice(0,1):p).find(x=>!opciones(caja,N.k,x).length);
+ if(m!==undefined)atasco(m);
+}
+function atasco(m){
+ sel=m;
+ const lineas=[];for(let c=0;c<N.k;c++){const s=choque(caja,c,m);lineas.push(`<span class="ec" style="color:${COFRES[c].osc}">${s[0]} + ${s[1]} = ${s[2]}</span>`);}
+ mensaje(`El <b>${m}</b> ya no cabe en ningún cofre. Deshaz o saca alguna moneda.`,"mal");
+ sfx("desastre");
+ const botones=[["↶ Deshacer",deshacer],["Mirar",cerrarAviso]];
+ if(N.secreto)aviso("NADIE PUEDE",`El 5 no cabe en ningún cofre… ni con este reparto ni con ningún otro. No eres tú: es imposible.${lineas.join("")}`,false,[["Ir a Mercader",()=>empezar(NIV[1])],["Mirar",cerrarAviso]]);
+ else aviso("¡ATASCO!",`El ${m} no cabe en ningún cofre:${lineas.join("")}`,false,botones);
+}
+let timerFiesta=null;
+function detener(){clearTimeout(timerFiesta);detenerFanfarria(.15);lluviaHasta=0;trozos.length=0;}
+function ganar(){
+ if(!N.secreto){hechos[N.id]=1;grabar("hechos",hechos);}
+ mensaje("¡Todas guardadas y ni una sola suma!","bien");
+ const d=fanfarria("trompetas");papelillos(d?18:6);
+ if(d)timerFiesta=setTimeout(()=>{const e=fanfarria("clasica");papelillos(12);timerFiesta=setTimeout(()=>{fanfarria("gaitas");papelillos(8);},e*1000);},d*1000);
+ const i=NIV.indexOf(N),sig=NIV[i+1];
+ const b=[];
+ if(N===NIV[0])b.push(["¿Y con el 5?",()=>empezar(CINCO)]);
+ if(sig)b.push([sig.libre?"Modo récord":"Siguiente",()=>empezar(sig)]);
+ b.push(["Mirar",cerrarAviso]);
+ aviso("¡CONSEGUIDO!",`Del 1 al ${N.N} en ${N.k} cofres.`,true,b);
+}
+let elAviso=null;
+function cerrarAviso(){if(elAviso){elAviso.remove();elAviso=null;}}
+function aviso(titulo,texto,ok,botones){
+ cerrarAviso();const d=document.createElement("div");d.className="aviso px"+(ok?" ok":"");d.setAttribute("role","dialog");
+ d.innerHTML=`<b>${titulo}</b><p>${texto}</p><div class="bt"></div>`;
+ botones.forEach(([t,f],i)=>{const b=document.createElement("button");b.className="px";b.style.setProperty("--f",i?"#fff":"#ffd400");b.textContent=t;b.onclick=()=>{cerrarAviso();detener();f();};d.lastChild.append(b);});
+ document.body.append(d);elAviso=d;
+}
+function deshacer(){if(!hist.length)return;caja=hist.pop();fin=false;culpables=[];pistaEn=-1;cerrarAviso();detener();sfx("bajar");sel=pendientes()[0]||0;mensaje("Deshecho.");pintar();}
+function pista(){
+ if(N.libre||fin)return;culpables=[];
+ if(N.secreto){mensaje("La pista es el título del vídeo…");return;}
+ const r=resolver(caja,N.k,N.N);
+ if(r===null){pistaEn=-1;mensaje("Con lo que has guardado <b>ya no se puede terminar</b>. Deshaz.","mal");sfx("no");}
+ else if(r===undefined){mensaje("Esta posición es demasiado enrevesada para dar pista. Saca algunas monedas.","mal");}
+ else{
+  const p=pendientes();let m=p[0];p.forEach(x=>{if(opciones(caja,N.k,x).length<opciones(caja,N.k,m).length)m=x;});
+  sel=m;pistaEn=r[m];sfx("pista");mensaje(`Guarda el <b>${m}</b> en <b>${COFRES[r[m]].n}</b>.`,"bien");
+ }
+ pintar();
+}
+$("bDes").onclick=deshacer;
+$("bRei").onclick=()=>{hist.push(caja.slice());caja=caja.map(()=>-1);sel=1;fin=false;culpables=[];pistaEn=-1;cerrarAviso();detener();sfx("bajar");mensaje("Cofres vacíos. Con Deshacer vuelve todo.");pintar();};
+$("bPis").onclick=pista;
+const bSon=$("bSon"),rotulo=()=>bSon.textContent=AUD.mudo?"🔇 Silencio":"🔊 Sonido";
+bSon.onclick=()=>{AUD.mudo=!AUD.mudo;try{localStorage.setItem("ni-una-suma:mudo",AUD.mudo?"1":"0")}catch(e){}if(AUD.mudo)detener();rotulo();};rotulo();
+document.addEventListener("keydown",e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;const k=+e.key;if(k>=1&&k<=N.k)poner(k-1);else if(e.key==="z"||e.key==="Z"||e.key==="Backspace")deshacer();});
+"NI UNA SUMA".split("").forEach((l,i)=>{const s=document.createElement("span");s.textContent=l;s.style.color=["#ff3d81","#ffd400","#00d1b2","#3d7bff","#ff8a00","#9b5cff"][i%6];$("titulo").append(s);});
+
+/* ---------- pixel-art: tapas de cofre y paisaje del mago ---------- */
+function mk(w,h){const c=document.createElement("canvas");c.width=w;c.height=h;const x=c.getContext("2d");x.imageSmoothingEnabled=false;return {c,x};}
+const fr=(x,col,X,Y,w,h)=>{x.fillStyle=col;x.fillRect(Math.round(X),Math.round(Y),w,h);};
+function el(x,col,cx,cy,rx,ry){x.fillStyle=col;for(let y=-ry;y<=ry;y++){const h=Math.round(rx*Math.sqrt(Math.max(0,1-(y*y)/(ry*ry))));x.fillRect(cx-h,cy+y,2*h+1,1);}}
+function tri(x,col,cx,top,base,medio){for(let y=top;y<=base;y++){const h=Math.round(medio*(y-top)/(base-top));fr(x,col,cx-h,y,2*h+1,1);}}
+const O="#1d1147";
+function tapa(i){
+ const C=COFRES[i],{c,x}=mk(48,24);
+ fr(x,O,3,3,42,21);fr(x,O,6,1,36,2);
+ fr(x,C.col,4,4,40,19);fr(x,C.col,7,2,34,2);
+ fr(x,C.luz,8,3,30,2);fr(x,C.luz,5,6,3,5);
+ for(let y=9;y<22;y+=6)fr(x,C.osc,4,y,40,1);
+ [10,35].forEach(px=>{fr(x,O,px-1,1,5,22);fr(x,"#ffd400",px,2,3,21);fr(x,"#fff6a8",px,2,1,21);[5,12,19].forEach(y=>fr(x,"#b87400",px+1,y,1,1));});
+ fr(x,O,19,13,10,11);fr(x,"#ffd400",20,14,8,9);fr(x,"#fff6a8",20,14,8,1);fr(x,O,23,16,2,2);fr(x,O,23,18,2,3);
+ return c;
+}
+function rnd(s){let a=s>>>0;return()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+function fondo(){
+ const {c,x}=mk(480,150),r=rnd(7);
+ ["#3fa9ff","#55bbff","#70cbff","#8fdaff","#b3e8ff","#d8f4ff","#fff2c2","#ffe0a8"].forEach((k,i)=>fr(x,k,0,i*13,480,14));
+ el(x,"#fff3a0",420,30,22,22);el(x,"#ffd400",420,30,17,17);el(x,"#fff6c0",414,24,5,5);
+ [[40,48,90],[150,36,100],[300,52,80],[430,44,95]].forEach(([cx,top,m])=>{tri(x,"#8d7bd8",cx,top,108,m);tri(x,"#fff",cx,top,top+12,Math.round(m*12/(108-top)));});
+ el(x,"#52c96a",60,128,130,38);el(x,"#3fb45c",250,138,170,36);el(x,"#52c96a",430,126,120,40);
+ fr(x,"#6fdc62",0,118,480,32);
+ for(let i=0;i<420;i++)fr(x,r()<.5?"#49b94d":"#9cf07a",r()*480,119+r()*31,1,2);
+ /* camino */
+ for(let y=118;y<150;y++){const w=8+(y-118)*1.4,cx=296-(y-118)*1.1;fr(x,"#f2c47a",cx-w/2,y,Math.round(w),1);}
+ /* castillo */
+ const torre=(X,Y,w,col)=>{fr(x,O,X-1,Y-1,w+2,119-Y);fr(x,"#f4e3ff",X,Y,w,118-Y);fr(x,"#cbb2ea",X+w-5,Y,5,118-Y);tri(x,O,X+w/2,Y-23,Y,w/2+5);tri(x,col,X+w/2,Y-20,Y-2,w/2+2);fr(x,O,X+w/2,Y-32,1,10);fr(x,"#ff3d81",X+w/2+1,Y-32,8,5);fr(x,O,X+w/2-2,Y+8,5,9);fr(x,"#ffd400",X+w/2-1,Y+9,3,7);};
+ fr(x,O,277,79,50,40);fr(x,"#f4e3ff",278,80,48,38);for(let X=278;X<326;X+=10){fr(x,O,X,74,7,6);fr(x,"#f4e3ff",X+1,75,5,6);}
+ torre(258,66,22,"#ff5c6c");torre(322,66,22,"#4d9dff");torre(291,54,22,"#b57bff");
+ el(x,O,302,108,9,9);fr(x,O,293,108,19,11);el(x,"#8a4a1e",302,108,7,7);fr(x,"#8a4a1e",295,108,15,10);fr(x,"#b87434",301,102,1,16);
+ /* árboles */
+ [[22,112],[196,108],[222,116],[380,112],[456,116]].forEach(([X,Y],i)=>{fr(x,O,X-3,Y,7,18);fr(x,"#9a5a2a",X-2,Y,5,17);el(x,O,X,Y-8,15,15);el(x,i%2?"#ff7ac8":"#2faf55",X,Y-8,14,14);el(x,i%2?"#ffb3d9":"#6fe07a",X-4,Y-13,6,6);for(let k=0;k<7;k++)fr(x,i%2?"#fff":"#ff5c6c",X-9+r()*18,Y-17+r()*18,2,2);});
+ /* flores y setas */
+ for(let i=0;i<70;i++){const X=r()*476,Y=124+r()*22,col=["#ff3d81","#ffd400","#ffffff","#9b5cff","#ff8a00"][i%5];fr(x,"#2f8f3a",X+1,Y+2,1,3);fr(x,col,X,Y+1,3,1);fr(x,col,X+1,Y,1,3);fr(x,"#fff6a8",X+1,Y+1,1,1);}
+ [[150,140],[162,143],[352,141]].forEach(([X,Y])=>{fr(x,"#fff0d8",X-1,Y,3,6);el(x,O,X,Y,6,4);el(x,"#ff3d3d",X,Y,5,3);fr(x,"#fff",X-3,Y-1,2,2);fr(x,"#fff",X+2,Y,1,1);});
+ /* cofres y monedas en la hierba */
+ [[128,126,1],[388,130,3],[408,134,0]].forEach(([X,Y,i])=>x.drawImage(tapa(i),X,Y,24,14));
+ for(let i=0;i<14;i++){const X=120+r()*46,Y=139+r()*6;el(x,O,X|0,Y|0,3,2);el(x,"#ffd400",X|0,Y|0,2,1);}
+ return c;
+}
+function mago(x,X,Y,f){
+ const b=f?1:0;
+ el(x,O,X,Y+17+b,15,14);fr(x,O,X-15,Y+18,31,18);fr(x,"#5a3fd0",X-13,Y+14+b,27,21-b);fr(x,"#7a62ee",X-11,Y+14+b,7,21-b);fr(x,"#ffd400",X-13,Y+32,27,3);
+ el(x,O,X,Y+2+b,10,9);el(x,"#ffd2a6",X,Y+2+b,9,8);
+ tri(x,"#ffffff",X,Y+2+b,Y+3+b,9);for(let y=0;y<17;y++){const h=Math.max(1,9-Math.floor(y/2));fr(x,"#f4f6ff",X-h,Y+6+b+y,2*h+1,1);}
+ fr(x,O,X-5,Y+b,2,3);fr(x,O,X+4,Y+b,2,3);el(x,"#ff9a8a",X,Y+4+b,2,2);fr(x,"#fff",X-7,Y-3+b,6,2);fr(x,"#fff",X+2,Y-3+b,6,2);
+ tri(x,O,X,Y-30+b,Y-4+b,15);tri(x,"#5a3fd0",X,Y-27+b,Y-5+b,12);fr(x,O,X-17,Y-6+b,35,5);fr(x,"#ffd400",X-16,Y-5+b,33,3);
+ fr(x,"#fff6a8",X-3,Y-18+b,3,1);fr(x,"#fff6a8",X-2,Y-19+b,1,3);fr(x,"#fff6a8",X+3,Y-11+b,2,2);
+ /* vara */
+ fr(x,O,X+18,Y-4+b,4,40);fr(x,"#b87434",X+19,Y-3+b,2,38);el(x,O,X+20,Y-8+b,6,6);el(x,f?"#8cf0ff":"#ff7ac8",X+20,Y-8+b,5,5);fr(x,"#fff",X+17,Y-11+b,2,2);
+ el(x,"#ffd2a6",X+19,Y+18+b,3,3);
+ if(f){[[28,-14],[12,-17],[29,0]].forEach(([dx,dy])=>{fr(x,"#fff",X+dx,Y+dy,3,1);fr(x,"#fff",X+dx+1,Y+dy-1,1,3);});}
+}
+(function(){
+ const base=fondo(),cv=$("cv"),g=cv.getContext("2d");g.imageSmoothingEnabled=false;
+ const nubes=[{x:30,y:20,e:1,v:3},{x:200,y:12,e:.7,v:2},{x:340,y:34,e:.85,v:2.6}];
+ const quieto=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+ function cuadro(t){
+  g.drawImage(base,0,0);
+  nubes.forEach(n=>{const X=Math.round(((n.x+n.v*t/1000)%540)-30),e=n.e;[[0,0,14,8],[13,-5,12,10],[27,0,15,8],[13,3,22,7]].forEach(([dx,dy,rx,ry])=>el(g,"#ffffff",X+Math.round(dx*e),n.y+Math.round(dy*e),Math.round(rx*e),Math.round(ry*e)));});
+  mago(g,76,104,Math.floor(t/600)%2);
+  for(let i=0;i<2;i++){const X=((t/40+i*220)%520)-20,Y=34+i*16+Math.round(Math.sin(t/500+i)*3),a=Math.floor(t/220+i)%2;fr(g,O,X,Y,3,1);fr(g,O,X-3,Y+(a?-2:1),3,1);fr(g,O,X+3,Y+(a?-2:1),3,1);}
+  if(!quieto)requestAnimationFrame(cuadro);
+ }
+ requestAnimationFrame(cuadro);
+})();
+
+empezar(NIV[0]);
+</script>
+</body>
+</html>
