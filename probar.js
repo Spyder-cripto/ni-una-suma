@@ -30,3 +30,15 @@ for(const [k,N] of [[3,13],[4,30],[4,44]]){
  }
  console.log("pistas",k,N,"peor",max,"ms · sin respuesta",agot);
 }
+// los retos de la web: monedas fijas válidas, a la vista todo tiene sitio, y cuáles tienen solución
+const html=require("fs").readFileSync(__dirname+"/plantilla.html","utf8");
+const NIV=new Function("return "+html.slice(html.indexOf("const NIV=")+10,html.indexOf("function leer(")).trim().replace(/;$/,""))();
+const {explorar}=require("./generar.js");
+for(const n of NIV.filter(x=>!x.libre)){
+ const col=new Array(n.N+1).fill(-1);
+ for(const [m,c] of n.fijas||[]){assert(!choque(col,c,m),"fijas en conflicto "+n.t);col[m]=c;}
+ for(let m=1;m<=n.N;m++)if(col[m]<0)assert(opciones(col,n.k,m).length,"atasco a la vista "+n.t);
+ const a=resolver(col,n.k,n.N);assert(a!==undefined);
+ if(n.fijas)assert.strictEqual(!!a,explorar(col,n.k,n.N).sols>0,"discrepan "+n.t);
+ console.log(n.t,a?"con solución":"sin solución");
+}
