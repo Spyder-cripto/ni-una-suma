@@ -19,6 +19,6 @@ function sfx(tipo){
 }
 `;
 fiesta=fiesta.slice(0,fiesta.indexOf("/* efectos cortos */"))+efectos;
-const html=lee("plantilla.html").replace("/*LOGICA*/",()=>lee("logica.js")).replace("/*FIESTA*/",()=>fiesta).replace("/*ARTE*/",()=>lee("arte.js"));
+const html=lee("plantilla.html").replace("/*LOGICA*/",()=>lee("logica.js")).replace("/*FIESTA*/",()=>fiesta).replace("/*FANFARRIAS*/",()=>lee("fanfarrias8.js")).replace("/*ARTE*/",()=>lee("arte.js"));
 fs.writeFileSync(path.join(__dirname,"index.html"),html);
 console.log("index.html",html.length);
