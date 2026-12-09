@@ -39,7 +39,7 @@ h1 span{display:inline-block;white-space:pre}
  background:repeating-linear-gradient(0deg,transparent 0 22px,rgba(0,0,0,.12) 22px 24px)}
 .cofre .nom{display:block;background:var(--col);color:var(--ink);font-size:clamp(11px,2.6vw,15px);padding:4px 0;border-top:4px solid var(--ink);text-align:center;font-weight:700;overflow:hidden}
 .cofre .fuera{display:flex;flex-wrap:wrap;justify-content:center;align-content:flex-start;gap:1px 6px;padding:4px 3px 5px;min-height:24px;background:#fff;border-top:4px solid var(--ink)}
-.cofre .fuera s{font-weight:900;font-size:13px;line-height:1.3;color:var(--ink);text-decoration:line-through 2px #d6104f}
+.cofre .fuera s{font-weight:900;font-size:13px;line-height:1.3;color:#d6104f;text-decoration:none}
 .cofre.no{animation:tiembla .4s steps(8)}
 .cofre.si{outline:5px dashed #fff;outline-offset:6px;animation:parpa .6s steps(2) infinite}
 @keyframes tiembla{20%{transform:translateX(-7px)}40%{transform:translateX(7px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
@@ -88,7 +88,7 @@ summary{font-weight:700;cursor:pointer;font-size:17px}
  <button class="px" id="bSon" style="--f:#ffb3d9">🔊 Sonido</button>
 </div>
 <details class="px"><summary>Cómo se juega</summary>
-<p>Toca un cofre para guardar en él la moneda marcada. Puedes marcar antes cualquier otra moneda de la bandeja. Toca una moneda guardada para sacarla (las del candado no se mueven). Debajo de cada cofre salen tachadas las monedas de la bandeja que ya no caben en él.</p>
+<p>Toca un cofre para guardar en él la moneda marcada. Puedes marcar antes cualquier otra moneda de la bandeja. Toca una moneda guardada para sacarla (las del candado no se mueven). Debajo de cada cofre salen en rojo las monedas de la bandeja que ya no caben en él.</p>
 <p>No se corrige nada hasta que guardas la última moneda: si entonces hay alguna suma, las monedas mal puestas se ponen en rojo y se muestran las sumas que lo explican. En el modo Récord se corrige al pulsar <b>Terminar</b>. Si crees que un reto no tiene solución, contesta <b>Imposible</b>.</p>
 <p><b>Teclado:</b> 1 a 5 eligen cofre, Z deshace.</p>
 <p><b>De dónde sale:</b> son los números de Schur (Issai Schur, 1916). Idea tomada de un vídeo de Raíces Matemáticas.</p>
@@ -428,7 +428,7 @@ function pintar(){
   const in_=document.createElement("div");in_.className="dentro";
   contenido(c).forEach(n=>{const b=bola(n,(culpables.includes(n)?"cul":"")+(n===recienPuesta?" cae":"")+(esFija(n)?" fija":""));b.setAttribute("role","button");b.setAttribute("aria-label","Sacar el "+n);b.onclick=e=>{e.stopPropagation();sacar(n);};in_.append(b);});
   const nom=document.createElement("span");nom.className="nom";nom.textContent=C.n;
-  /* debajo, tachadas, las monedas de la bandeja que ya no caben en este cofre */
+  /* debajo, en rojo, las monedas de la bandeja que ya no caben en este cofre */
   const fuera=document.createElement("div");fuera.className="fuera";
   const no=porGuardar.filter(n=>choque(caja,c,n));fuera.setAttribute("aria-label",no.length?"No caben en "+C.n+": "+no.join(", "):"En "+C.n+" caben todas");
   no.forEach(n=>{const s=document.createElement("s");s.textContent=n;fuera.append(s);});
