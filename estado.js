@@ -1,5 +1,6 @@
 // Imagen de estado 1080×1920 (sin pistas; todo el texto acaba antes de y=1500).
-// Uso: NODE_PATH=C:\Proyectos\_herramientas\pw\node_modules node estado.js
+// Uso: NODE_PATH=C:\Proyectos\_herramientas\pw\node_modules node estado.js [titan]
+const TITAN=process.argv[2]==="titan";
 const fs=require("fs"),path=require("path");
 const {chromium}=require("playwright");
 const arte=fs.readFileSync(path.join(__dirname,"arte.js"),"utf8");
@@ -22,9 +23,9 @@ canvas{image-rendering:pixelated}
 </style>
 <h1 style="top:90px" id="t1"></h1>
 <canvas id="esc" class="m" width="480" height="150" style="left:60px;top:420px;width:960px;height:300px"></canvas>
-<div class="t m" style="top:775px;background:#fff;font-size:60px;line-height:1.25">¿Sabrás guardar<br>todas las monedas?</div>
+${TITAN?`<div class="t m" style="top:775px;background:#fff;font-size:56px;line-height:1.25">¿Superas el nivel<br><b style="font-size:100px;line-height:1.15;color:#9b5cff;-webkit-text-stroke:12px #1d1147;paint-order:stroke fill;letter-spacing:4px">TITÁN</b>?</div>`:`<div class="t m" style="top:775px;background:#fff;font-size:60px;line-height:1.25">¿Sabrás guardar<br>todas las monedas?</div>`}
 <div id="cofres"></div>
-<div class="t m" style="top:1385px;background:#ffd400;font-size:58px;left:130px;width:820px;padding:20px">👇 Enlace para jugar 👇</div>
+${TITAN?`<div class="t m" style="top:1372px;background:#ffd400;font-size:52px;left:90px;width:900px;padding:16px 10px">👇 Enlace para jugar 👇<div style="position:static;font-size:31px;font-weight:800;margin-top:4px">spyder-cripto.github.io/ni-una-suma-titan</div></div>`:`<div class="t m" style="top:1385px;background:#ffd400;font-size:58px;left:130px;width:820px;padding:20px">👇 Enlace para jugar 👇</div>`}
 <script>
 ${COFRES}
 ${soloDibujos}
@@ -32,14 +33,16 @@ ${soloDibujos}
 const g=esc.getContext("2d");g.drawImage(fondo(),0,0);
 [[40,24],[190,14],[350,40]].forEach(([X,Y])=>[[0,0,14,8],[13,-5,12,10],[27,0,15,8],[13,3,22,7]].forEach(([a,b,c,d])=>el(g,"#fff",X+a,Y+b,c,d)));
 mago(g,76,104,1);
-[0,1,2].forEach(i=>{const c=tapa(i);c.style.cssText="top:1160px;width:288px;height:144px;left:"+(72+i*324)+"px";document.body.append(c);
- const n=document.createElement("div");n.className="m";n.style.cssText="top:1304px;height:36px;width:288px;left:"+(72+i*324)+"px;background:"+COFRES[i].col;document.body.append(n);});
-[[110,1035],[300,1060],[484,1022],[668,1064],[858,1037]].forEach(([x,y])=>{const m=document.createElement("div");m.className="moneda";m.textContent="?";m.style.left=x+"px";m.style.top=y+"px";document.body.append(m);});
+const K=${TITAN?4:3},W=K===4?216:288,PASO=K===4?252:324,X0=K===4?70:72,H=W/2;
+[...Array(K).keys()].forEach(i=>{const c=tapa(i);c.style.cssText="top:"+(1304-H)+"px;width:"+W+"px;height:"+H+"px;left:"+(X0+i*PASO)+"px";document.body.append(c);
+ const n=document.createElement("div");n.className="m";n.style.cssText="top:1304px;height:36px;width:"+W+"px;left:"+(X0+i*PASO)+"px;background:"+COFRES[i].col;document.body.append(n);});
+[[110,1035],[300,1060],[484,1022],[668,1064],[858,1037]].forEach(([x,y])=>{const m=document.createElement("div");m.className="moneda";m.textContent="?";m.style.left=x+"px";m.style.top=(y+${TITAN?16:0})+"px";document.body.append(m);});
 </script>`;
 (async()=>{
  const b=await chromium.launch(),p=await b.newPage({viewport:{width:1080,height:1920}});
  await p.setContent(html,{waitUntil:"networkidle"});await p.evaluate(()=>document.fonts.ready);
- const destinos=["C:/Proyectos/hub-estados/ni-una-suma.png","C:/Users/usuario/Contacts/Downloads/CLAUDE/estado_whatsapp_ni_una_suma.png","C:/Users/usuario/Contacts/Downloads/CLAUDE/PUZZLES/estado_whatsapp_ni_una_suma.png"];
+ const nom=TITAN?"ni_una_suma_titan":"ni_una_suma";
+ const destinos=["C:/Proyectos/hub-estados/"+nom.replace(/_/g,"-")+".png","C:/Users/usuario/Contacts/Downloads/CLAUDE/estado_whatsapp_"+nom+".png","C:/Users/usuario/Contacts/Downloads/CLAUDE/PUZZLES/estado_whatsapp_"+nom+".png"];
  await p.screenshot({path:destinos[0]});
  for(const d of destinos.slice(1))fs.copyFileSync(destinos[0],d);
  await b.close();console.log(destinos.join("\n"));
