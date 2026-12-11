@@ -22,3 +22,8 @@ fiesta=fiesta.slice(0,fiesta.indexOf("/* efectos cortos */"))+efectos;
 const html=lee("plantilla.html").replace("/*LOGICA*/",()=>lee("logica.js")).replace("/*FIESTA*/",()=>fiesta).replace("/*FANFARRIAS*/",()=>lee("fanfarrias8.js")).replace("/*ARTE*/",()=>lee("arte.js"));
 fs.writeFileSync(path.join(__dirname,"index.html"),html);
 console.log("index.html",html.length);
+// Web aparte con solo el nivel Titán (repo Spyder-cripto/ni-una-suma-titan)
+const titan=html.replace("/*SOLO*/null",'"t"').replace("<title>Ni una suma</title>","<title>Ni una suma · Titán</title>")
+ .replace(/ En el modo Récord se corrige al pulsar <b>Terminar<\/b>\./,"");
+const dirT=path.join(__dirname,"..","ni-una-suma-titan");
+if(fs.existsSync(dirT)){fs.writeFileSync(path.join(dirT,"index.html"),titan);console.log("titan/index.html",titan.length);}

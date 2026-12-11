@@ -22,6 +22,7 @@ h1 span{display:inline-block;white-space:pre}
 #cv{display:block;width:100%;height:auto;image-rendering:pixelated}
 .regla{text-align:center;font-weight:700;font-size:14px;margin:12px auto;padding:6px 8px;--f:#fff7c2;max-width:640px}
 .niv{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 8px;margin:10px auto;max-width:640px}
+.niv[hidden]{display:none}
 .niv button{border:0;padding:5px 1px;font-size:13px;line-height:1.15;min-width:0}
 .niv button small{display:block;font-size:11px;font-weight:600}
 .niv button.act{--f:#1d1147;color:#fff}
@@ -386,6 +387,9 @@ const NIV=[
  {id:"t",t:"Titán",k:4,N:30,f:"#e0c8ff",fijas:[[3,0],[5,2],[6,2],[10,0],[14,3],[19,3],[20,2],[22,3],[24,2],[25,0],[27,3],[29,0]]},
  {id:"l",t:"Leyenda",k:4,N:44,f:"#ffb3d9"},
  {id:"r",t:"Récord",k:5,N:160,f:"#d9c2ff",libre:true}];
+/* web de un solo nivel: montar.js pone aquí su id */
+const SOLO=/*SOLO*/null;
+if(SOLO)NIV.splice(0,NIV.length,...NIV.filter(n=>n.id===SOLO));
 
 function leer(k,d){try{const v=localStorage.getItem("ni-una-suma:"+k);return v===null?d:JSON.parse(v)}catch(e){return d}}
 function grabar(k,v){try{localStorage.setItem("ni-una-suma:"+k,JSON.stringify(v))}catch(e){}}
@@ -409,7 +413,7 @@ function empezar(n){
  mensaje(s);pintar();
 }
 function pintarNiveles(){
- const d=$("niv");d.innerHTML="";
+ const d=$("niv");d.innerHTML="";d.hidden=NIV.length<2;
  NIV.forEach(n=>{const b=document.createElement("button");b.className="px"+(n===N?" act":"");b.style.setProperty("--f",n===N?"#1d1147":n.f);
   b.innerHTML=`${hechos[n.id]?"⭐ ":""}${n.t}<small>${n.libre?"5 cofres<br>∞":n.k+" cofres<br>1–"+n.N+(n.fijas?" 🔒":"")}</small>`;b.onclick=()=>empezar(n);d.append(b);});
 }
